@@ -119,14 +119,6 @@ export function UnifiedAuthModal({
         {type === "signup" && (
           <SignupForm
             initialRole={role}
-            onSuccess={(selectedRole) => {
-              onClose();
-              if (selectedRole === "bidder") {
-                router.push("/bidder/profile");
-              } else {
-                router.push(`/${selectedRole}/dashboard`);
-              }
-            }}
             onSwitchToLogin={() => onSwitchType("login")}
           />
         )}

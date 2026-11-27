@@ -12,7 +12,9 @@ import {
   MapPin,
   Users,
   ArrowRight,
+  ArrowLeft,
   CheckCircle2,
+  MailCheck,
 } from "lucide-react";
 import { AuthInput } from "./auth-input";
 import { AuthSelect } from "./auth-select";
@@ -44,6 +46,7 @@ export function SignupForm({
     zipCode: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -61,17 +64,45 @@ export function SignupForm({
     setIsSubmitting(true);
 
     setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
       if (onSuccess) {
         onSuccess(role);
-      } else {
-        if (role === "bidder") {
-          router.push("/bidder/profile");
-        } else {
-          router.push(`/${role}/dashboard`);
-        }
       }
     }, 700);
   };
+
+  if (isSubmitted) {
+    return (
+      <div className="py-4 text-center space-y-5">
+        <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-[#eaf7ee] to-[#ccefd7] border border-[#a2dfb8] flex items-center justify-center text-[#136838] shadow-sm">
+          <MailCheck className="w-7 h-7" />
+        </div>
+
+        <div className="p-4 rounded-2xl bg-[#eaf7ee] border border-[#a2dfb8] text-[#136838] text-sm leading-relaxed">
+          <p className="font-medium">
+            Thank you joining Business Advisor. Please check your e-mail to
+            verify your user account.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            if (onSwitchToLogin) {
+              onSwitchToLogin();
+            } else {
+              router.push("/login");
+            }
+          }}
+          className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-[#18649b] hover:text-[#124d78] hover:underline transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Log In</span>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
