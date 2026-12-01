@@ -14,6 +14,7 @@ export interface RequestorProfileData {
 
 interface RequestorProfileCardProps {
   initialData?: RequestorProfileData;
+  isEditing?: boolean;
 }
 
 export function RequestorProfileCard({
@@ -25,31 +26,16 @@ export function RequestorProfileCard({
     phone: "732-513-4794",
     email: "john.s.semenduyev@email.com",
   },
+  isEditing = false,
 }: RequestorProfileCardProps) {
   const [data, setData] = useState<RequestorProfileData>(initialData);
-  const [savedData, setSavedData] = useState<RequestorProfileData>(initialData);
-  const [isEditing, setIsEditing] = useState(false);
 
   const handleChange = (field: keyof RequestorProfileData, val: string) => {
     setData((prev) => ({ ...prev, [field]: val }));
   };
 
-  const handleToggleEdit = () => {
-    if (isEditing) {
-      setSavedData(data);
-      setIsEditing(false);
-    } else {
-      setIsEditing(true);
-    }
-  };
-
-  const handleCancel = () => {
-    setData(savedData);
-    setIsEditing(false);
-  };
-
   return (
-    <section className={`profile-panel ${isEditing ? "edit-mode" : ""}`}>
+    <section className={`profile-panel h-full ${isEditing ? "edit-mode" : ""}`}>
       {/* Panel Header matching Bidder theme and reference HTML */}
       <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#e2eaf0]">
         <h2 className="profile-heading mb-0">
@@ -58,27 +44,6 @@ export function RequestorProfileCard({
           </span>
           <span>Profile Information</span>
         </h2>
-
-        {/* Edit / Done Button matching bidder theme */}
-        <div className="flex items-center gap-2">
-          {isEditing && (
-            <button
-              type="button"
-              onClick={handleCancel}
-              className="text-xs font-semibold text-[#546e7f] hover:text-[#213543] px-2 py-1 cursor-pointer transition-colors"
-            >
-              Cancel
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={handleToggleEdit}
-            aria-pressed={isEditing}
-            className="edit-profile-account cursor-pointer"
-          >
-            {isEditing ? "✓  Done Editing" : "✎  Edit Profile"}
-          </button>
-        </div>
       </div>
 
       {/* Profile Form Fields matching reference HTML .profile-grid */}

@@ -8,6 +8,7 @@ import { ActiveRequestsCard } from "./active-requests-card";
 import { RequestHistoryCard } from "./request-history-card";
 
 export function RequestorDashboardView() {
+  const [isEditing, setIsEditing] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [resetSent, setResetSent] = useState(false);
@@ -39,35 +40,32 @@ export function RequestorDashboardView() {
 
       {/* Main Brushed Silver Shell Canvas - standardized viewport margins */}
       <main className="flex-1 px-3 sm:px-4 py-2.5 sm:py-3 w-full flex flex-col min-h-0 overflow-hidden box-border">
-        <div className="maximal-shell p-3 sm:p-4.5 w-full flex-1 flex flex-col min-h-0 overflow-y-auto shadow-lg space-y-6">
+        <div className="maximal-shell p-3 sm:p-4.5 w-full flex-1 flex flex-col min-h-0 overflow-y-auto shadow-lg space-y-4">
+          {/* Top Row: Profile Information (Left) + Active Service Requests (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <RequestorProfileCard isEditing={isEditing} />
+            <ActiveRequestsCard />
+          </div>
 
-
-          {/* Section 1: Profile Information */}
-          <RequestorProfileCard />
-
-          {/* Section 2: Active Service Requests */}
-          <ActiveRequestsCard />
-
-          {/* Section 3: Service Request History */}
+          {/* Bottom Row: Service Request History */}
           <RequestHistoryCard />
 
-          {/* Bottom Actions: Reset Password & Delete Account */}
-          <div className="flex flex-wrap items-center justify-start gap-3 pt-2">
-            {/* Reset Password Button */}
+          {/* Bottom Right Actions: Edit Profile & Delete Account */}
+          <div id="homepageAccountActions">
             <button
               type="button"
-              onClick={() => setShowResetModal(true)}
-              className="maximal-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
+              aria-pressed={isEditing}
+              onClick={() => setIsEditing((prev) => !prev)}
+              className="edit-profile-account"
             >
-              <RotateCw className="w-3.5 h-3.5" />
-              <span>Reset Password</span>
+              <span>{isEditing ? "✓" : "✎"}</span>
+              {isEditing ? "Done Editing" : "Edit Profile"}
             </button>
 
-            {/* Delete Account Button */}
             <button
               type="button"
               onClick={() => setShowDeleteModal(true)}
-              className="maximal-btn-danger inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
+              className="delete-account"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Delete Account</span>

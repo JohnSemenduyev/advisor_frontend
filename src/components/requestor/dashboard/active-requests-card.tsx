@@ -43,7 +43,7 @@ export function ActiveRequestsCard({
   });
 
   return (
-    <section className="profile-panel">
+    <section className="profile-panel h-full">
       {/* Panel Header matching Bidder theme */}
       <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#e2eaf0]">
         <h2 className="profile-heading mb-0">
