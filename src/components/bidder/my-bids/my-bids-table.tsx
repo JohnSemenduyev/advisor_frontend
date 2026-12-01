@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import {
   Eye,
   Trash2,
@@ -247,7 +248,7 @@ export function MyBidsTable() {
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(5);
+  const [pageSize, setPageSize] = useState(10);
 
   // Modals state
   const [viewingBid, setViewingBid] = useState<MyBidRecord | null>(null);
@@ -560,10 +561,10 @@ export function MyBidsTable() {
                   </div>
                 </th>
 
-                {/* 9. Actions Header - Compact without blank space */}
+                {/* 9. Actions Header */}
                 <th className="actions-header !px-2" style={{ textAlign: "center" }}>
-                  <div className="th-title invisible select-none" style={{ justifyContent: "center" }}>
-                    <span>&nbsp;</span>
+                  <div className="th-title" style={{ justifyContent: "center" }}>
+                    <span>Actions</span>
                   </div>
                   <div className="filter-wrap invisible select-none" aria-hidden="true">
                     <div style={{ height: "24px" }} />
@@ -625,16 +626,15 @@ export function MyBidsTable() {
 
                   {/* Action Buttons: View (Eye) & Delete (Trash) in silver beveled icons - compact, snug and centered */}
                   <td className="text-center !px-2 whitespace-nowrap">
-                    <div className="flex items-center justify-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => openViewModal(item)}
+                    <div className="flex items-center justify-center gap-1.5 w-full">
+                      <Link
+                        href={`/bidder/submit-bid/${encodeURIComponent(item.id)}`}
                         className="maximal-btn-action-icon"
                         title="View bid"
                         aria-label={`View bid ${item.id}`}
                       >
                         <Eye className="w-3.5 h-3.5 stroke-[1.8]" />
-                      </button>
+                      </Link>
 
                       <button
                         type="button"

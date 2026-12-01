@@ -18,6 +18,12 @@ import {
   Flag,
 } from "lucide-react";
 import { CustomSelect } from "../../shared/custom-select";
+import { ChatSlideDrawer } from "../messages/chat-slide-drawer";
+import {
+  INITIAL_CONVERSATIONS,
+  Conversation,
+  ChatMessage,
+} from "../messages/messages-types";
 
 export interface ProjectRecord {
   id: string;
@@ -31,7 +37,7 @@ export interface ProjectRecord {
   description?: string;
 }
 
-const SEED_PROJECTS: ProjectRecord[] = [
+export const SEED_PROJECTS: ProjectRecord[] = [
   {
     id: "10001",
     companyName: "Creative Logistics",
@@ -334,16 +340,37 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(5);
+  const [pageSize, setPageSize] = useState(10);
 
-  // Active Modals
+  // Active Modals & Slide-out Chat Drawer
   const [selectedBidProject, setSelectedBidProject] = useState<ProjectRecord | null>(null);
-  const [selectedContactProject, setSelectedContactProject] = useState<ProjectRecord | null>(null);
   const [bidAmount, setBidAmount] = useState("");
   const [bidNote, setBidNote] = useState("");
   const [bidSubmitted, setBidSubmitted] = useState(false);
-  const [contactMessage, setContactMessage] = useState("");
-  const [contactSent, setContactSent] = useState(false);
+
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [activeChatProjectId, setActiveChatProjectId] = useState<string | null>(null);
+  const [projectConversations, setProjectConversations] = useState<Record<string, Conversation>>(() => {
+    const initial: Record<string, Conversation> = {};
+    for (const proj of SEED_PROJECTS) {
+      const matched = INITIAL_CONVERSATIONS.find(
+        (c) => c.serviceRequestId === proj.id
+      );
+      initial[proj.id] = matched
+        ? { ...matched, id: proj.id }
+        : {
+            id: proj.id,
+            name: proj.companyName,
+            title: "Project Requestor",
+            companyName: proj.companyName,
+            serviceRequest: proj.requestTitle,
+            serviceRequestId: proj.id,
+            hasNewMessages: false,
+            messages: [],
+          };
+    }
+    return initial;
+  });
 
   const handleFilterChange = (field: keyof typeof filters, value: string) => {
     setFilters((prev) => ({ ...prev, [field]: value }));
@@ -402,15 +429,56 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
     }, 1800);
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setContactSent(true);
-    setTimeout(() => {
-      setContactSent(false);
-      setSelectedContactProject(null);
-      setContactMessage("");
-    }, 1800);
-  };  
+  const handleOpenProjectChat = (project: ProjectRecord) => {
+    setActiveChatProjectId(project.id);
+    setIsChatOpen(true);
+  };
+
+  const handlePrevChat = () => {
+    if (!filteredData.length) return;
+    const idx = filteredData.findIndex((p) => p.id === activeChatProjectId);
+    const prevIdx = (idx - 1 + filteredData.length) % filteredData.length;
+    setActiveChatProjectId(filteredData[prevIdx].id);
+  };
+
+  const handleNextChat = () => {
+    if (!filteredData.length) return;
+    const idx = filteredData.findIndex((p) => p.id === activeChatProjectId);
+    const nextIdx = (idx + 1) % filteredData.length;
+    setActiveChatProjectId(filteredData[nextIdx].id);
+  };
+
+  const handleSendProjectMessage = (conversationId: string, text: string) => {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    const newMsg: ChatMessage = {
+      id: `msg-${Date.now()}`,
+      sender: "Michael",
+      isMe: true,
+      timestamp: timeString,
+      text,
+    };
+
+    setProjectConversations((prev) => {
+      const existing = prev[conversationId];
+      if (!existing) return prev;
+      return {
+        ...prev,
+        [conversationId]: {
+          ...existing,
+          messages: [...existing.messages, newMsg],
+        },
+      };
+    });
+  };
+
+  const activeConversation = activeChatProjectId
+    ? projectConversations[activeChatProjectId] ?? null
+    : null;  
 
   return (
     <div className="w-full flex-1 flex flex-col min-h-0 animate-in fade-in duration-200">
@@ -589,10 +657,10 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                   </div>
                 </th>
 
-                {/* Actions Header - Title and flag removed per client request */}
-                <th className="actions-header w-[95px]" style={{ textAlign: "left" }}>
-                  <div className="th-title invisible select-none" style={{ justifyContent: "flex-start" }}>
-                    <span>&nbsp;</span>
+                {/* Actions Header */}
+                <th className="actions-header w-[95px] !px-2" style={{ textAlign: "center" }}>
+                  <div className="th-title" style={{ justifyContent: "center" }}>
+                    <span>Actions</span>
                   </div>
                   <div className="filter-wrap invisible select-none" aria-hidden="true">
                     <div style={{ height: "24px" }} />
@@ -608,7 +676,7 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                   {/* Request ID */}
                   <td>
                     <Link
-                      href={`/bidder/submit-bid/${item.id}`}
+                      href={`/bidder/view-request/${item.id}`}
                       className="ba-id-link hover:underline"
                     >
                       {item.id}
@@ -633,9 +701,9 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                   {/* Bid End Date */}
                   <td>{item.bidEndDate}</td>
 
-                  {/* Actions (Make Bid & Contact) - aligned to the left */}
-                  <td className="text-left whitespace-nowrap pl-2.5">
-                    <div className="flex items-center justify-start gap-1.5">
+                  {/* Actions (Make Bid & Contact) - centered in column */}
+                  <td className="text-center !px-2 whitespace-nowrap">
+                    <div className="flex items-center justify-center gap-1.5 w-full">
                       <Link
                         href={`/bidder/submit-bid/${item.id}`}
                         className="maximal-btn-action-icon"
@@ -645,7 +713,7 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                       </Link>
                       <button
                         type="button"
-                        onClick={() => setSelectedContactProject(item)}
+                        onClick={() => handleOpenProjectChat(item)}
                         className="maximal-btn-action-icon"
                         title={`Contact ${item.companyName}`}
                       >
@@ -877,76 +945,15 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
         </div>
       )}
 
-      {/* Contact Dialog */}
-      {selectedContactProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a161faa]/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="maximal-card w-full max-w-lg p-6 rounded-2xl border border-white shadow-2xl relative text-left">
-            <button
-              onClick={() => setSelectedContactProject(null)}
-              className="absolute right-4 top-4 text-[#6e8594] hover:text-[#253946] p-1 rounded-lg"
-              aria-label="Close"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#e5f1fc] to-[#cae3f8] border border-[#aed3f3] flex items-center justify-center text-[#156cb8]">
-                <Mail className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-[#203440]">
-                  Contact Requestor
-                </h3>
-                <p className="text-xs text-[#6e8492]">
-                  {selectedContactProject.companyName} • Request #{selectedContactProject.id}
-                </p>
-              </div>
-            </div>
-
-            {contactSent ? (
-              <div className="p-4 rounded-xl bg-[#eaf7ee] border border-[#a8e2bc] text-[#136838] flex items-center gap-3 my-4">
-                <CheckCircle2 className="w-6 h-6 flex-none" />
-                <span className="text-xs font-semibold">
-                  Your message has been dispatched to {selectedContactProject.companyName}.
-                </span>
-              </div>
-            ) : (
-              <form onSubmit={handleContactSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-[#233d4e] mb-1">
-                    Direct Inquiry Message
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder="Enter your inquiry or request for clarification regarding post orders..."
-                    value={contactMessage}
-                    onChange={(e) => setContactMessage(e.target.value)}
-                    className="maximal-input w-full px-3 py-2 text-xs resize-none"
-                  />
-                </div>
-
-                <div className="flex justify-end gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedContactProject(null)}
-                    className="px-4 py-2 text-xs font-semibold rounded-xl text-[#597180] hover:bg-[#e6eff4]"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="maximal-btn-primary px-5 py-2 text-xs font-bold rounded-xl flex items-center gap-2 cursor-pointer"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Send Inquiry</span>
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
+      {/* Slide-out Contact Requestor Chat Drawer (same as Messages page) */}
+      <ChatSlideDrawer
+        isOpen={isChatOpen}
+        conversation={activeConversation}
+        onClose={() => setIsChatOpen(false)}
+        onPrev={handlePrevChat}
+        onNext={handleNextChat}
+        onSendMessage={handleSendProjectMessage}
+      />
     </div>
   );
 }

@@ -20,7 +20,7 @@ export function RequestorConversationsTable({
   const [sortField, setSortField] = useState<keyof RequestorConversation | null>(null);
   const [sortAsc, setSortAsc] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(5);
+  const [pageSize, setPageSize] = useState(10);
 
   const handleSort = (field: keyof RequestorConversation) => {
     if (sortField === field) {

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { BidderTopbar } from "../navigation/bidder-topbar";
 import { ConversationsTable } from "./conversations-table";
-import { ChatPanel } from "./chat-panel";
+import { ChatSlideDrawer } from "./chat-slide-drawer";
 import { INITIAL_CONVERSATIONS, Conversation, ChatMessage } from "./messages-types";
 
 export function BidderMessagesView() {
@@ -12,20 +12,6 @@ export function BidderMessagesView() {
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   const selectedConversation = conversations.find((c) => c.id === selectedId) || null;
-
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && isChatOpen) {
-        setIsChatOpen(false);
-      }
-    }
-    if (isChatOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-    }
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isChatOpen]);
 
   const handleSelectConversation = (conv: Conversation) => {
     setSelectedId(conv.id);
@@ -102,73 +88,14 @@ export function BidderMessagesView() {
         </div>
       </main>
 
-      {/* Sliding Window & Blurred Backdrop matching Visitor_Timeline_One_Visitor_Working_Demo.html */}
-      <div
-        id="vtDetailOverlay"
-        className={`messages-slide-overlay ${isChatOpen ? "open" : ""}`}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) {
-            handleCloseChat();
-          }
-        }}
-        aria-hidden={!isChatOpen}
-      >
-        <aside
-          id="vtDetailDrawer"
-          className="messages-slide-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Conversation details"
-        >
-          {/* Drawer Top Header matching reference */}
-          <div className="vtd-top flex-none">
-            <div className="flex items-center gap-2 min-w-0 pr-2">
-              <strong className="text-[16px] font-[650] text-[#223745] truncate">
-                {selectedConversation ? `Chatting with ${selectedConversation.name}` : "Conversation"}
-              </strong>
-            </div>
-
-            <div className="vtd-nav flex items-center gap-1.5 flex-none">
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="vtd-icon"
-                title="Previous conversation"
-                aria-label="Previous conversation"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                className="vtd-icon"
-                title="Next conversation"
-                aria-label="Next conversation"
-              >
-                ›
-              </button>
-              <button
-                type="button"
-                onClick={handleCloseChat}
-                className="vtd-icon"
-                title="Close"
-                aria-label="Close"
-              >
-                ×
-              </button>
-            </div>
-          </div>
-
-          {/* Drawer Body: Chat Panel fills the sliding window */}
-          <div className="flex-1 min-h-0 flex flex-col bg-[#f8fafc] overflow-hidden">
-            <ChatPanel
-              conversation={selectedConversation}
-              onSendMessage={handleSendMessage}
-              onClose={handleCloseChat}
-            />
-          </div>
-        </aside>
-      </div>
+      <ChatSlideDrawer
+        isOpen={isChatOpen}
+        conversation={selectedConversation}
+        onClose={handleCloseChat}
+        onPrev={handlePrev}
+        onNext={handleNext}
+        onSendMessage={handleSendMessage}
+      />
     </div>
   );
 }
