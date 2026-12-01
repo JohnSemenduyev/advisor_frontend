@@ -359,15 +359,15 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
       initial[proj.id] = matched
         ? { ...matched, id: proj.id }
         : {
-            id: proj.id,
-            name: proj.companyName,
-            title: "Project Requestor",
-            companyName: proj.companyName,
-            serviceRequest: proj.requestTitle,
-            serviceRequestId: proj.id,
-            hasNewMessages: false,
-            messages: [],
-          };
+          id: proj.id,
+          name: proj.companyName,
+          title: "Project Requestor",
+          companyName: proj.companyName,
+          serviceRequest: proj.requestTitle,
+          serviceRequestId: proj.id,
+          hasNewMessages: false,
+          messages: [],
+        };
     }
     return initial;
   });
@@ -478,7 +478,7 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
 
   const activeConversation = activeChatProjectId
     ? projectConversations[activeChatProjectId] ?? null
-    : null;  
+    : null;
 
   return (
     <div className="w-full flex-1 flex flex-col min-h-0 animate-in fade-in duration-200">
@@ -957,3 +957,6 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
     </div>
   );
 }
+
+
+//1
