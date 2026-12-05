@@ -51,6 +51,7 @@ export function RequestBidDetailView({
   // Chat State
   const [messages, setMessages] = useState(data.initialMessages);
   const [chatInput, setChatInput] = useState("");
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const isInitialMount = useRef(true);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -125,7 +126,10 @@ export function RequestBidDetailView({
   };
 
   const handleFocusChat = () => {
-    textareaRef.current?.focus();
+    setIsChatOpen(true);
+    setTimeout(() => {
+      textareaRef.current?.focus();
+    }, 0);
   };
 
   const handleConfirmAccept = () => {
@@ -231,7 +235,7 @@ export function RequestBidDetailView({
           {/* Section 2: Split Bottom Half - Left: Bidder Details, Right: Message Bidder */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
             {/* LEFT SIDE (col-span-12 lg:col-span-7 xl:col-span-8): Bidder Info & Attachments */}
-            <div className="lg:col-span-7 xl:col-span-8 space-y-4">
+            <div className={isChatOpen ? "lg:col-span-7 xl:col-span-8 space-y-4" : "lg:col-span-12 xl:col-span-12 space-y-4"}>
               {/* Bidder Card Container with Silver Theme */}
               <section className="profile-panel shadow-sm space-y-4">
                 {/* Header with Company Name & Action Buttons */}
@@ -526,6 +530,7 @@ export function RequestBidDetailView({
             </div>
 
             {/* RIGHT SIDE (col-span-12 lg:col-span-5 xl:col-span-4): Message Bidder Chat Panel */}
+            {isChatOpen && (
             <div className="lg:col-span-5 xl:col-span-4">
               <div className="maximal-card rounded-2xl border border-[#b8c9d4] bg-white shadow-lg flex flex-col overflow-hidden text-left sticky top-20">
                 {/* Header */}
@@ -539,9 +544,20 @@ export function RequestBidDetailView({
                     </h3>
                   </div>
 
-                  <span className="text-[11px] font-semibold text-[#668192]">
-                    Direct Channel
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-semibold text-[#668192]">
+                      Direct Channel
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsChatOpen(false)}
+                      className="p-1 rounded-md text-[#6e8594] hover:text-[#253946] hover:bg-[#edf3f6]"
+                      aria-label="Close message panel"
+                      title="Close"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Input Area */}
@@ -625,6 +641,7 @@ export function RequestBidDetailView({
 
               </div>
             </div>
+            )}
           </div>
         </div>
       </main>

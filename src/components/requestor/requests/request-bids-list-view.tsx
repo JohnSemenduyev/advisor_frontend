@@ -200,86 +200,78 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
           {/* Main 2-Column Split: Left Table (col-span-8) & Right Chat Panel (col-span-4) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
             {/* LEFT SIDE: Submitted Bids Table matching exact Maximal theme */}
-            <div className="lg:col-span-7 xl:col-span-8 space-y-4">
-              <section className="profile-panel !p-0 overflow-hidden shadow-md">
-                <div className="maximal-tablewrap border-0 rounded-xl overflow-hidden bg-white">
+            <div className={selectedBidderId ? "lg:col-span-7 xl:col-span-8 space-y-4" : "lg:col-span-12 xl:col-span-12 space-y-4"}>
+              <section className="profile-panel !p-0 overflow-hidden">
+                <div className="request-table-wrap">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse min-w-[700px]">
-                      <thead className="maximal-thead">
+                    <table className="request-table min-w-[700px]">
+                      <thead>
                         <tr className="select-none">
                           {/* Company Header */}
-                          <th className="min-w-[150px] !py-3 !px-3 border-r border-[#ffffffcc]">
-                            <div className="th-title">
-                              <span>Company</span>
-                              <button
-                                type="button"
-                                onClick={() => handleSort("company")}
-                                className="sort"
-                                title="Sort by Company"
-                              >
-                                {sortField === "company" ? (sortAsc ? "↑" : "↓") : "⇅"}
-                              </button>
-                            </div>
+                          <th
+                            aria-sort={
+                              sortField === "company"
+                                ? sortAsc
+                                  ? "ascending"
+                                  : "descending"
+                                : "none"
+                            }
+                            onClick={() => handleSort("company")}
+                            title="Sort by Company"
+                          >
+                            Company
                           </th>
 
                           {/* Office Location Header */}
-                          <th className="min-w-[140px] !py-3 !px-3 border-r border-[#ffffffcc]">
-                            <div className="th-title">
-                              <span>Office Location</span>
-                              <button
-                                type="button"
-                                onClick={() => handleSort("officeLocation")}
-                                className="sort"
-                                title="Sort by Office Location"
-                              >
-                                {sortField === "officeLocation" ? (sortAsc ? "↑" : "↓") : "⇅"}
-                              </button>
-                            </div>
+                          <th
+                            aria-sort={
+                              sortField === "officeLocation"
+                                ? sortAsc
+                                  ? "ascending"
+                                  : "descending"
+                                : "none"
+                            }
+                            onClick={() => handleSort("officeLocation")}
+                            title="Sort by Office Location"
+                          >
+                            Office Location
                           </th>
 
                           {/* Contact Name Header */}
-                          <th className="min-w-[140px] !py-3 !px-3 border-r border-[#ffffffcc]">
-                            <div className="th-title">
-                              <span>Contact Name</span>
-                              <button
-                                type="button"
-                                onClick={() => handleSort("contactName")}
-                                className="sort"
-                                title="Sort by Contact Name"
-                              >
-                                {sortField === "contactName" ? (sortAsc ? "↑" : "↓") : "⇅"}
-                              </button>
-                            </div>
+                          <th
+                            aria-sort={
+                              sortField === "contactName"
+                                ? sortAsc
+                                  ? "ascending"
+                                  : "descending"
+                                : "none"
+                            }
+                            onClick={() => handleSort("contactName")}
+                            title="Sort by Contact Name"
+                          >
+                            Contact Name
                           </th>
 
                           {/* Bid Price Header */}
-                          <th className="min-w-[110px] !py-3 !px-3 border-r border-[#ffffffcc]">
-                            <div className="th-title">
-                              <span>Bid Price</span>
-                              <button
-                                type="button"
-                                onClick={() => handleSort("bidPrice")}
-                                className="sort"
-                                title="Sort by Bid Price"
-                              >
-                                {sortField === "bidPrice" ? (sortAsc ? "↑" : "↓") : "⇅"}
-                              </button>
-                            </div>
+                          <th
+                            aria-sort={
+                              sortField === "bidPrice"
+                                ? sortAsc
+                                  ? "ascending"
+                                  : "descending"
+                                : "none"
+                            }
+                            onClick={() => handleSort("bidPrice")}
+                            title="Sort by Bid Price"
+                          >
+                            Bid Price
                           </th>
 
                           {/* View Bid Header */}
-                          <th className="w-[85px] !py-3 !px-3 text-center border-r border-[#ffffffcc]">
-                            <div className="th-title justify-center">
-                              <span>View Bid</span>
-                            </div>
-                          </th>
+                          <th>View Bid</th>
 
                           {/* Message Bidder Header */}
-                          <th className="w-[115px] !py-3 !px-3 text-center">
-                            <div className="th-title justify-center">
-                              <span>Message Bidder</span>
-                            </div>
-                          </th>
+                          <th>Message Bidder</th>
                         </tr>
                       </thead>
 
@@ -289,72 +281,60 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                           return (
                             <tr
                               key={bid.id}
-                              className={`transition-colors ${
-                                isSelected
-                                  ? "!bg-[#e1f0fa]"
-                                  : "hover:bg-[#e7eef2] odd:bg-white even:bg-[#f8fafb]"
-                              }`}
+                              className={isSelected ? "is-selected" : undefined}
                             >
                               {/* Company Name */}
-                              <td className="!py-3 !px-3 border-b border-[#e8edef]">
+                              <td>
                                 <span className="ba-cell-bold">
                                   {bid.company}
                                 </span>
                               </td>
 
                               {/* Office Location */}
-                              <td className="!py-3 !px-3 border-b border-[#e8edef] text-[#324b5c]">
-                                {bid.officeLocation}
-                              </td>
+                              <td>{bid.officeLocation}</td>
 
                               {/* Contact Name */}
-                              <td className="!py-3 !px-3 border-b border-[#e8edef] text-[#324b5c]">
-                                {bid.contactName}
-                              </td>
+                              <td>{bid.contactName}</td>
 
                               {/* Bid Price */}
-                              <td className="!py-3 !px-3 border-b border-[#e8edef]">
+                              <td>
                                 <span className="font-semibold text-[#166534]">
                                   {bid.bidPriceFormatted}
                                 </span>
                               </td>
 
                               {/* View Bid Action (Document Icon) -> Goes to Screenshot 2 */}
-                              <td className="!py-3 !px-3 border-b border-[#e8edef] text-center">
-                                <div className="flex items-center justify-center">
-                                  <Link
-                                    href={`/requestor/requests/${requestId}?bidId=${bid.id}`}
-                                    scroll={true}
-                                    className="maximal-btn-action-icon"
-                                    title={`View Bid Details for ${bid.company}`}
-                                    aria-label={`View Bid Details for ${bid.company}`}
-                                  >
-                                    <FileText className="w-3.5 h-3.5 text-[#185a86]" />
-                                  </Link>
-                                </div>
+                              <td>
+                                <Link
+                                  href={`/requestor/requests/${requestId}?bidId=${bid.id}`}
+                                  scroll={true}
+                                  className="request-view"
+                                  title={`View Bid Details for ${bid.company}`}
+                                  aria-label={`View Bid Details for ${bid.company}`}
+                                >
+                                  <FileText />
+                                </Link>
                               </td>
 
                               {/* Message Bidder Action (Chat Icon) -> Selects bidder in right chat */}
-                              <td className="!py-3 !px-3 border-b border-[#e8edef] text-center">
-                                <div className="flex items-center justify-center">
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setSelectedBidderId(isSelected ? null : bid.id);
-                                    }}
-                                    className={`maximal-btn-action-icon ${
-                                      isSelected ? "is-active" : ""
-                                    }`}
-                                    title={
-                                      isSelected
-                                        ? `Deselect ${bid.company}`
-                                        : `Message ${bid.company}`
-                                    }
-                                    aria-label={`Message ${bid.company}`}
-                                  >
-                                    <MessageSquare className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
+                              <td>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSelectedBidderId(isSelected ? null : bid.id);
+                                  }}
+                                  className={`request-view ${
+                                    isSelected ? "is-active" : ""
+                                  }`}
+                                  title={
+                                    isSelected
+                                      ? `Deselect ${bid.company}`
+                                      : `Message ${bid.company}`
+                                  }
+                                  aria-label={`Message ${bid.company}`}
+                                >
+                                  <MessageSquare />
+                                </button>
                               </td>
                             </tr>
                           );
@@ -367,6 +347,7 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
             </div>
 
             {/* RIGHT SIDE: Chat Panel matching Screenshot 1 */}
+            {selectedBidderId && (
             <div className="lg:col-span-5 xl:col-span-4">
               <div className="maximal-card rounded-2xl border border-[#b8c9d4] bg-white shadow-lg flex flex-col overflow-hidden text-left sticky top-20 min-h-[480px]">
                 {/* Header: "Me:" with Send and Close buttons */}
@@ -496,6 +477,7 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                 )}
               </div>
             </div>
+            )}
           </div>
         </div>
       </main>

@@ -4,16 +4,9 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Bell,
-  FileText,
-  CheckCircle2,
-  MessageSquare,
-  Calendar,
-  User,
   X,
   Gavel,
   ExternalLink,
-  Flag,
 } from "lucide-react";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
 import { CustomSelect } from "../../shared/custom-select";
@@ -44,7 +37,6 @@ const parseDateTime = (d: string) => {
 export interface RequestorNotificationItem {
   id: string;
   dateTime: string;
-  iconType: "file" | "check" | "message" | "calendar" | "user";
   textPrefix?: string;
   boldEntity?: string;
   textSuffix?: string;
@@ -63,7 +55,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-1",
     dateTime: "08/31/2026 - 11:33 AM",
-    iconType: "file",
     boldEntity: "Maximal Security Services",
     textSuffix: "has submitted a bid for your request:",
     requestId: "10001",
@@ -79,7 +70,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-2",
     dateTime: "08/30/2026 - 03:15 PM",
-    iconType: "check",
     textPrefix: "You have accepted the bid from",
     boldEntity: "Guardian Pros",
     textSuffix: "for request:",
@@ -91,7 +81,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-3",
     dateTime: "08/28/2026 - 10:42 AM",
-    iconType: "message",
     boldEntity: "Creative Logistics",
     textSuffix: "has sent you a message regarding request:",
     requestId: "10001",
@@ -102,7 +91,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-4",
     dateTime: "08/27/2026 - 04:21 PM",
-    iconType: "file",
     boldEntity: "Titan Security Group",
     textSuffix: "has submitted a bid for your request:",
     requestId: "10001",
@@ -118,7 +106,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-5",
     dateTime: "08/27/2026 - 09:00 AM",
-    iconType: "calendar",
     textPrefix: "Reminder: Bidding period for request",
     requestTitle: "10001 - Norfolk Guard Services",
     requestId: "10001",
@@ -129,7 +116,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-6",
     dateTime: "08/25/2026 - 02:17 PM",
-    iconType: "file",
     boldEntity: "Secure Solutions LLC",
     textSuffix: "has submitted a bid for your request:",
     requestId: "10001",
@@ -145,7 +131,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-7",
     dateTime: "08/24/2026 - 11:06 AM",
-    iconType: "message",
     boldEntity: "Mark Reynolds (Creative Logistics)",
     textSuffix: "has sent you a message regarding request:",
     requestId: "10003",
@@ -156,7 +141,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-8",
     dateTime: "08/20/2026 - 08:00 AM",
-    iconType: "calendar",
     textPrefix: "A new service request has been published:",
     requestTitle: "10003 - Event Security",
     requestId: "10003",
@@ -166,7 +150,6 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
   {
     id: "notif-9",
     dateTime: "08/18/2026 - 01:45 PM",
-    iconType: "user",
     textPrefix: "Your profile has been updated successfully.",
     actionLabel: "View Profile",
     actionType: "view_profile",
@@ -259,41 +242,6 @@ export function RequestorNotificationsView() {
     }
   };
 
-  const renderIcon = (type: RequestorNotificationItem["iconType"]) => {
-    switch (type) {
-      case "file":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#e6f4fc] border border-[#b2dffc] flex items-center justify-center text-[#0974b3] flex-none">
-            <FileText className="w-4 h-4" />
-          </div>
-        );
-      case "check":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#e8f7ee] border border-[#a4e6be] flex items-center justify-center text-[#117a3f] flex-none">
-            <CheckCircle2 className="w-4 h-4" />
-          </div>
-        );
-      case "message":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#eff6ff] border border-[#bfdbfe] flex items-center justify-center text-[#2563eb] flex-none">
-            <MessageSquare className="w-4 h-4" />
-          </div>
-        );
-      case "calendar":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#fef3c7] border border-[#fde68a] flex items-center justify-center text-[#d97706] flex-none">
-            <Calendar className="w-4 h-4" />
-          </div>
-        );
-      case "user":
-        return (
-          <div className="w-8 h-8 rounded-full bg-[#f3e8ff] border border-[#e9d5ff] flex items-center justify-center text-[#9333ea] flex-none">
-            <User className="w-4 h-4" />
-          </div>
-        );
-    }
-  };
-
   return (
     <div className="h-screen overflow-hidden bg-gradient-to-br from-[#e1e4e5] via-[#f2f3f2] to-[#d8dcde] flex flex-col font-sans">
       {/* Top Navigation Bar with Interlocking Capsule Tabs */}
@@ -307,7 +255,7 @@ export function RequestorNotificationsView() {
             <div className="overflow-x-auto overflow-y-auto flex-1 min-h-0">
               <table className="w-full text-left border-collapse min-w-[850px] table-fixed">
                 <colgroup>
-                  <col style={{ width: "225px" }} />
+                  <col style={{ width: "215px" }} />
                   <col />
                   <col style={{ width: "164px" }} />
                 </colgroup>
@@ -386,11 +334,8 @@ export function RequestorNotificationsView() {
                   {currentRecords.map((item) => (
                     <tr key={item.id} className="hover:bg-[#e7eef2] transition-colors">
                       {/* Date / Time */}
-                      <td className="whitespace-nowrap font-normal text-[12px] text-[#34414a]">
-                        <div className="flex items-center gap-2.5">
-                          {renderIcon(item.iconType)}
-                          <span>{item.dateTime}</span>
-                        </div>
+                      <td className="whitespace-nowrap font-medium text-[#2d3a43]">
+                        {item.dateTime}
                       </td>
 
                       {/* Notification Content */}
@@ -420,7 +365,7 @@ export function RequestorNotificationsView() {
                           <button
                             type="button"
                             onClick={() => handleAction(item)}
-                            className="maximal-btn-action w-[124px] text-[11.5px] py-1"
+                            className="maximal-btn-action w-[124px]"
                           >
                             {item.actionLabel}
                           </button>

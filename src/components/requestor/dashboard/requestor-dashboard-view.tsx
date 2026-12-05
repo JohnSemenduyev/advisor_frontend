@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { User, RotateCw, Trash2, CheckCircle2, AlertTriangle, X } from "lucide-react";
+import { RotateCw, CheckCircle2, AlertTriangle, X } from "lucide-react";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
 import { RequestorProfileCard } from "./requestor-profile-card";
 import { ActiveRequestsCard } from "./active-requests-card";
@@ -34,17 +34,21 @@ export function RequestorDashboardView() {
   };
 
   return (
-    <div className="h-screen overflow-hidden bg-gradient-to-br from-[#e1e4e5] via-[#f2f3f2] to-[#d8dcde] flex flex-col font-sans">
+    <div className="requestor-dashboard h-screen overflow-hidden bg-gradient-to-br from-[#e1e4e5] via-[#f2f3f2] to-[#d8dcde] flex flex-col font-sans">
       {/* Top Navigation with Interlocking Capsule Tabs matching Bidder */}
       <RequestorTopbar userName="John Semenduyev" avatarLetter="J" />
 
-      {/* Main Brushed Silver Shell Canvas - standardized viewport margins */}
+      {/* Main Brushed Silver Canvas - panels float as separate sections (no outer shell) */}
       <main className="flex-1 px-3 sm:px-4 py-2.5 sm:py-3 w-full flex flex-col min-h-0 overflow-hidden box-border">
-        <div className="maximal-shell p-3 sm:p-4.5 w-full flex-1 flex flex-col min-h-0 overflow-y-auto shadow-lg space-y-4">
+        <div className="w-full flex-1 flex flex-col min-h-0 overflow-y-auto space-y-4">
           {/* Top Row: Profile Information (Left) + Active Service Requests (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-            <RequestorProfileCard isEditing={isEditing} />
-            <ActiveRequestsCard />
+          <div id="homepageProfile">
+            <div id="homepageDashboardLeft">
+              <RequestorProfileCard isEditing={isEditing} />
+            </div>
+            <div id="homepageDashboardRight">
+              <ActiveRequestsCard />
+            </div>
           </div>
 
           {/* Bottom Row: Service Request History */}
@@ -67,7 +71,7 @@ export function RequestorDashboardView() {
               onClick={() => setShowDeleteModal(true)}
               className="delete-account"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <span>▤</span>
               <span>Delete Account</span>
             </button>
           </div>
