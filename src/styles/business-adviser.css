@@ -2586,6 +2586,77 @@
   border-color: #b4c7d2;
 }
 
+.ba-attachment-header--with-delete,
+.ba-attachment-row--with-delete {
+  grid-template-columns: 1fr 1fr 30px 30px;
+}
+
+.ba-attachment-del-btn {
+  cursor: pointer;
+}
+
+.ba-attachment-del-btn:hover {
+  background: #fdecec;
+  border-color: #e4b5b5;
+  color: #b43232 !important;
+}
+
+.ba-proposal-title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid #365565;
+  border-radius: 9px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(180deg, #829ba9 0%, #587989 48%, #385969 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.67), 0 3px 7px rgba(52, 77, 92, 0.15);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ba-proposal-title-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.55);
+  flex: none;
+}
+
+.ba-proposal-btn {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #c5d2da;
+  background: linear-gradient(#f7f9fa, #e5ecef);
+  color: #27353d;
+  box-shadow: 0 2px 5px rgba(52, 77, 92, 0.08), inset 0 1px 0 #ffffff;
+  cursor: pointer;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.ba-proposal-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.ba-proposal-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ba-proposal-btn--primary {
+  background: linear-gradient(180deg, #829ba9 0%, #587989 48%, #385969 100%);
+  border-color: #365565;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.67), 0 3px 7px rgba(52, 77, 92, 0.15);
+}
+
 .ba-add-attachment-btn {
   margin-top: 12px;
   display: inline-flex;
@@ -2937,7 +3008,9 @@
 }
 
 .request-table th:nth-last-child(-n + 2),
-.request-table td:nth-last-child(-n + 2) {
+.request-table td:nth-last-child(-n + 2),
+.request-table.history-table th:nth-child(3),
+.request-table.history-table td:nth-child(3) {
   text-align: center !important;
 }
 
@@ -3088,6 +3161,14 @@
   color: #ffffff !important;
   background: linear-gradient(#ed3535, #b90011) !important;
   border: 1px solid #d53333 !important;
+}
+
+#homepageAccountActions button.delete-account.delete-account--compact {
+  padding: 5px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  min-height: 27px !important;
+  border-radius: 8px !important;
 }
 
 @media (max-width: 850px) {

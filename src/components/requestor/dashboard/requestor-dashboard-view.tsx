@@ -69,9 +69,9 @@ export function RequestorDashboardView() {
             <button
               type="button"
               onClick={() => setShowDeleteModal(true)}
-              className="delete-account"
+              className="delete-account delete-account--compact"
             >
-              <span>▤</span>
+              <span className="!text-[11px]">▤</span>
               <span>Delete Account</span>
             </button>
           </div>

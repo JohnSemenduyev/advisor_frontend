@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, FileText, MessageSquare, Search, Plus, Download } from "lucide-react";
+import { ArrowLeft, FileText, MessageSquare, Search, Plus, Download, Paperclip, Trash2 } from "lucide-react";
 
 export interface ProjectAttachmentItem {
   id: string;
@@ -152,14 +152,20 @@ export function MessageRequestorPanel({ requestorName }: MessageRequestorPanelPr
 
 interface ProjectAttachmentsCardProps {
   attachments: ProjectAttachmentItem[];
+  icon?: "search" | "paperclip";
   allowAdd?: boolean;
+  allowDelete?: boolean;
   onAddAttachment?: (item: ProjectAttachmentItem) => void;
+  onDeleteAttachment?: (id: string) => void;
 }
 
 export function ProjectAttachmentsCard({
   attachments,
+  icon = "search",
   allowAdd = false,
+  allowDelete = false,
   onAddAttachment,
+  onDeleteAttachment,
 }: ProjectAttachmentsCardProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -181,20 +187,34 @@ export function ProjectAttachmentsCard({
     <section className="ba-detail-card">
       <h2 className="profile-heading">
         <span className="profile-heading-icon" aria-hidden="true">
-          <Search className="w-3.5 h-3.5 text-[#24475a]" />
+          {icon === "paperclip" ? (
+            <Paperclip className="w-3.5 h-3.5 text-[#24475a]" />
+          ) : (
+            <Search className="w-3.5 h-3.5 text-[#24475a]" />
+          )}
         </span>
         <span>Attachments</span>
       </h2>
 
       <div className="ba-attachment-table">
-        <div className="ba-attachment-header">
+        <div
+          className={`ba-attachment-header ${
+            allowDelete ? "ba-attachment-header--with-delete" : ""
+          }`}
+        >
           <span>File Name</span>
           <span>Attachment</span>
           <span aria-hidden="true" />
+          {allowDelete && <span aria-hidden="true" />}
         </div>
         <div className="ba-attachment-rows">
           {attachments.map((item) => (
-            <div key={item.id} className="ba-attachment-row">
+            <div
+              key={item.id}
+              className={`ba-attachment-row ${
+                allowDelete ? "ba-attachment-row--with-delete" : ""
+              }`}
+            >
               <div className="ba-attachment-name">
                 <span className="ba-attachment-file-icon" aria-hidden="true">
                   <FileText className="w-3.5 h-3.5 text-[#5c788a]" />
@@ -215,6 +235,17 @@ export function ProjectAttachmentsCard({
               >
                 <Download className="w-3.5 h-3.5" />
               </a>
+              {allowDelete && (
+                <button
+                  type="button"
+                  onClick={() => onDeleteAttachment?.(item.id)}
+                  title={`Remove ${item.attachmentLabel}`}
+                  aria-label={`Remove ${item.attachmentLabel}`}
+                  className="ba-attachment-dl-btn ba-attachment-del-btn"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           ))}
         </div>

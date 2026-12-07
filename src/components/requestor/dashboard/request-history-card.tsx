@@ -107,23 +107,17 @@ export function RequestHistoryCard({
 
                   <td>
                     {item.rating && item.rating > 0 ? (
-                      <>
-                        <span className="review-stars rated">
-                          {renderStars(item.rating)}
-                        </span>{" "}
-                        <span className="reviewed">✓ Reviewed</span>
-                      </>
+                      <span className="review-stars rated">
+                        {renderStars(item.rating)}
+                      </span>
                     ) : (
-                      <>
-                        <span className="review-stars">{renderStars(0)}</span>{" "}
-                        <button
-                          type="button"
-                          onClick={() => setSelectedReviewItem(item)}
-                          className="request-button"
-                        >
-                          Review
-                        </button>
-                      </>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedReviewItem(item)}
+                        className="request-button"
+                      >
+                        Review
+                      </button>
                     )}
                   </td>
 

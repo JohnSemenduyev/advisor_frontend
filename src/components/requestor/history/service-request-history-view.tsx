@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
 import { LeaveReviewModal } from "../dashboard/leave-review-modal";
+import { CustomSelect } from "../../shared/custom-select";
 
 export interface HistoryServiceRequestRecord {
   id: string;
@@ -169,6 +170,8 @@ export function ServiceRequestHistoryView() {
     useState<HistoryServiceRequestRecord | null>(null);
   const [selectedDetailRecord, setSelectedDetailRecord] =
     useState<HistoryServiceRequestRecord | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const handleSort = (key: HistorySortKey) => {
     if (sortKey === key) {
@@ -181,6 +184,7 @@ export function ServiceRequestHistoryView() {
 
   const handleFilterChange = (key: keyof typeof filters, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
+    setCurrentPage(1);
   };
 
   const handleResetFilters = () => {
@@ -193,6 +197,7 @@ export function ServiceRequestHistoryView() {
       bidEndDate: "",
       selectedVendor: "",
     });
+    setCurrentPage(1);
   };
 
   const isFiltered = Object.values(filters).some((val) => val.trim() !== "");
@@ -282,6 +287,12 @@ export function ServiceRequestHistoryView() {
     });
   }, [filteredData, sortKey, sortAsc]);
 
+  const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));
+  const currentRecords = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return sortedData.slice(start, start + pageSize);
+  }, [sortedData, currentPage, pageSize]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#e1e4e5] via-[#f2f3f2] to-[#d8dcde] flex flex-col font-sans">
       {/* Top Navigation Bar with Interlocking Domino Tabs */}
@@ -309,21 +320,19 @@ export function ServiceRequestHistoryView() {
                             className="sort"
                             title="Sort by Request ID"
                           >
-                            {sortKey === "id" ? (sortAsc ? "↑" : "↓") : "⇅"}
+                            {sortKey === "id" ? (sortAsc ? "↑" : "↓") : "↕"}
                           </button>
                         </div>
-                        <div className="filter-wrap no-icon relative">
+                        <div className="filter-wrap">
                           <input
                             type="text"
-                            placeholder="Search by ID..."
+                            placeholder="Search"
                             aria-label="Filter by Request ID"
                             value={filters.id}
                             onChange={(e) =>
                               handleFilterChange("id", e.target.value)
                             }
-                            className="!pl-2 !pr-7"
                           />
-                          <Filter className="w-3 h-3 text-[#7b92a1] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </th>
 
@@ -337,21 +346,19 @@ export function ServiceRequestHistoryView() {
                             className="sort"
                             title="Sort by Request Title"
                           >
-                            {sortKey === "title" ? (sortAsc ? "↑" : "↓") : "⇅"}
+                            {sortKey === "title" ? (sortAsc ? "↑" : "↓") : "↕"}
                           </button>
                         </div>
-                        <div className="filter-wrap no-icon relative">
+                        <div className="filter-wrap">
                           <input
                             type="text"
-                            placeholder="Search by title..."
+                            placeholder="Search"
                             aria-label="Filter by Request Title"
                             value={filters.title}
                             onChange={(e) =>
                               handleFilterChange("title", e.target.value)
                             }
-                            className="!pl-2 !pr-7"
                           />
-                          <Filter className="w-3 h-3 text-[#7b92a1] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </th>
 
@@ -365,21 +372,19 @@ export function ServiceRequestHistoryView() {
                             className="sort"
                             title="Sort by State"
                           >
-                            {sortKey === "state" ? (sortAsc ? "↑" : "↓") : "⇅"}
+                            {sortKey === "state" ? (sortAsc ? "↑" : "↓") : "↕"}
                           </button>
                         </div>
-                        <div className="filter-wrap no-icon relative">
+                        <div className="filter-wrap">
                           <input
                             type="text"
-                            placeholder="Search by state..."
+                            placeholder="Search"
                             aria-label="Filter by State"
                             value={filters.state}
                             onChange={(e) =>
                               handleFilterChange("state", e.target.value)
                             }
-                            className="!pl-2 !pr-7"
                           />
-                          <Filter className="w-3 h-3 text-[#7b92a1] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </th>
 
@@ -393,21 +398,19 @@ export function ServiceRequestHistoryView() {
                             className="sort"
                             title="Sort by City"
                           >
-                            {sortKey === "city" ? (sortAsc ? "↑" : "↓") : "⇅"}
+                            {sortKey === "city" ? (sortAsc ? "↑" : "↓") : "↕"}
                           </button>
                         </div>
-                        <div className="filter-wrap no-icon relative">
+                        <div className="filter-wrap">
                           <input
                             type="text"
-                            placeholder="Search by city..."
+                            placeholder="Search"
                             aria-label="Filter by City"
                             value={filters.city}
                             onChange={(e) =>
                               handleFilterChange("city", e.target.value)
                             }
-                            className="!pl-2 !pr-7"
                           />
-                          <Filter className="w-3 h-3 text-[#7b92a1] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </th>
 
@@ -425,21 +428,19 @@ export function ServiceRequestHistoryView() {
                               ? sortAsc
                                 ? "↑"
                                 : "↓"
-                              : "⇅"}
+                              : "↕"}
                           </button>
                         </div>
-                        <div className="filter-wrap no-icon relative">
+                        <div className="filter-wrap">
                           <input
                             type="text"
-                            placeholder="Select date..."
+                            placeholder="Search"
                             aria-label="Filter by Bid Start Date"
                             value={filters.bidStartDate}
                             onChange={(e) =>
                               handleFilterChange("bidStartDate", e.target.value)
                             }
-                            className="!pl-2 !pr-7 font-mono text-[11px]"
                           />
-                          <Calendar className="w-3 h-3 text-[#7b92a1] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </th>
 
@@ -457,21 +458,19 @@ export function ServiceRequestHistoryView() {
                               ? sortAsc
                                 ? "↑"
                                 : "↓"
-                              : "⇅"}
+                              : "↕"}
                           </button>
                         </div>
-                        <div className="filter-wrap no-icon relative">
+                        <div className="filter-wrap">
                           <input
                             type="text"
-                            placeholder="Select date..."
+                            placeholder="Search"
                             aria-label="Filter by Bid End Date"
                             value={filters.bidEndDate}
                             onChange={(e) =>
                               handleFilterChange("bidEndDate", e.target.value)
                             }
-                            className="!pl-2 !pr-7 font-mono text-[11px]"
                           />
-                          <Calendar className="w-3 h-3 text-[#7b92a1] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </th>
 
@@ -489,7 +488,7 @@ export function ServiceRequestHistoryView() {
                               ? sortAsc
                                 ? "↑"
                                 : "↓"
-                              : "⇅"}
+                              : "↕"}
                           </button>
                         </div>
                         <div className="h-[25.27px]" />
@@ -509,21 +508,19 @@ export function ServiceRequestHistoryView() {
                               ? sortAsc
                                 ? "↑"
                                 : "↓"
-                              : "⇅"}
+                              : "↕"}
                           </button>
                         </div>
-                        <div className="filter-wrap no-icon relative">
+                        <div className="filter-wrap">
                           <input
                             type="text"
-                            placeholder="Search by vendor..."
+                            placeholder="Search"
                             aria-label="Filter by Selected Vendor"
                             value={filters.selectedVendor}
                             onChange={(e) =>
                               handleFilterChange("selectedVendor", e.target.value)
                             }
-                            className="!pl-2 !pr-7"
                           />
-                          <Filter className="w-3 h-3 text-[#7b92a1] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </th>
 
@@ -546,8 +543,8 @@ export function ServiceRequestHistoryView() {
                   </thead>
 
                   <tbody>
-                    {sortedData.length > 0 ? (
-                      sortedData.map((item) => (
+                    {currentRecords.length > 0 ? (
+                      currentRecords.map((item) => (
                         <tr
                           key={item.id}
                           className="hover:bg-[#ebf3f7] transition-colors"
@@ -616,17 +613,9 @@ export function ServiceRequestHistoryView() {
                                     />
                                   ))}
                                 </div>
-                                <span className="text-[11px] font-bold text-[#166534] flex items-center ml-0.5">
-                                  <Check className="w-3 h-3 stroke-[3]" />
-                                </span>
                               </div>
                             ) : (
-                              <div className="flex items-center justify-center gap-1.5">
-                                <div className="flex text-[#cbd5e1]">
-                                  {Array.from({ length: 5 }).map((_, i) => (
-                                    <Star key={i} className="w-3 h-3" />
-                                  ))}
-                                </div>
+                              <div className="flex items-center justify-center">
                                 <button
                                   type="button"
                                   onClick={() => setSelectedReviewRecord(item)}
@@ -684,23 +673,108 @@ export function ServiceRequestHistoryView() {
                 </table>
               </div>
 
-              {/* Table Footer Summary */}
-              <div className="px-4 py-3 bg-[#e8eef1] border-t border-[#c6d3dc] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#526a79]">
-                <span>
+              {/* Maximal Segmented Pagination Footer matching Bidder section */}
+              <div className="maximal-table-footer flex-none px-4 py-3.5 bg-gradient-to-r from-[#f8fafb] to-[#edf2f5] border-t border-[#d8e2e7] text-xs text-[#5f707b]">
+                <div>
                   Showing{" "}
-                  <strong className="text-[#1a384c]">
-                    {sortedData.length}
-                  </strong>{" "}
+                  <span className="font-bold text-[#1f384a]">
+                    {sortedData.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}
+                  </span>{" "}
+                  to{" "}
+                  <span className="font-bold text-[#1f384a]">
+                    {Math.min(currentPage * pageSize, sortedData.length)}
+                  </span>{" "}
                   of{" "}
-                  <strong className="text-[#1a384c]">{records.length}</strong>{" "}
-                  archived service tenders
-                </span>
+                  <span className="font-bold text-[#1f384a]">
+                    {sortedData.length}
+                  </span>{" "}
+                  records
+                </div>
 
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#185a86]" />
-                  <span className="font-medium text-[#2d4354]">
-                    Historical records permanently stored & contracted
+                <div className="page-navigation" aria-label="Pagination">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage(1)}
+                    disabled={currentPage === 1}
+                    className="pager-arrow"
+                    title="First Page"
+                    aria-label="First Page"
+                  >
+                    «
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    disabled={currentPage === 1}
+                    className="pager-arrow"
+                    title="Previous Page"
+                    aria-label="Previous Page"
+                  >
+                    ‹
+                  </button>
+
+                  <span className="page-number-list">
+                    {(() => {
+                      const start = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+                      const end = Math.min(totalPages, start + 4);
+                      const pages: number[] = [];
+                      for (let i = start; i <= end; i++) {
+                        pages.push(i);
+                      }
+                      return pages.map((num) => (
+                        <button
+                          key={num}
+                          type="button"
+                          onClick={() => setCurrentPage(num)}
+                          className={`page-number ${currentPage === num ? "current" : ""}`}
+                          aria-current={currentPage === num ? "page" : undefined}
+                          aria-label={`Page ${num}`}
+                        >
+                          {num}
+                        </button>
+                      ));
+                    })()}
                   </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={currentPage === totalPages}
+                    className="pager-arrow"
+                    title="Next Page"
+                    aria-label="Next Page"
+                  >
+                    ›
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage(totalPages)}
+                    disabled={currentPage === totalPages}
+                    className="pager-arrow"
+                    title="Last Page"
+                    aria-label="Last Page"
+                  >
+                    »
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <CustomSelect
+                    variant="pager"
+                    placement="top"
+                    ariaLabel="Rows per page"
+                    value={String(pageSize)}
+                    onChange={(val) => {
+                      setPageSize(Number(val));
+                      setCurrentPage(1);
+                    }}
+                    options={[
+                      { value: "5", label: "5" },
+                      { value: "10", label: "10" },
+                      { value: "20", label: "20" },
+                    ]}
+                  />
+                  <span>per page</span>
                 </div>
               </div>
             </div>

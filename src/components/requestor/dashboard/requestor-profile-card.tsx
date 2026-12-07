@@ -37,12 +37,14 @@ export function RequestorProfileCard({
   return (
     <section className={`profile-panel h-full ${isEditing ? "edit-mode" : ""}`}>
       {/* Panel Header matching the client reference HTML */}
-      <h2 className="profile-heading">
-        <span className="profile-heading-icon" aria-hidden="true">
-          <User className="w-4 h-4 text-[#24475a]" />
-        </span>
-        <span>Profile Information</span>
-      </h2>
+      <div className="flex items-center justify-between min-h-[38px] pb-2.5 mb-3 border-b border-[#dfe6e9]">
+        <h2 className="profile-heading !mb-0">
+          <span className="profile-heading-icon" aria-hidden="true">
+            <User className="w-4 h-4 text-[#24475a]" />
+          </span>
+          <span>Profile Information</span>
+        </h2>
+      </div>
 
       {/* Profile Form Fields matching reference HTML .profile-grid */}
       <div className="profile-grid">

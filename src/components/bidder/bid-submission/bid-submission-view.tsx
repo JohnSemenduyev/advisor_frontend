@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { Edit3, Check } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, FileText, Check } from "lucide-react";
 import { BidderTopbar } from "../navigation/bidder-topbar";
-import { BidSubmitFooter } from "./bid-submit-footer";
 import { SEED_PROJECTS } from "../search/open-projects-table";
+import { SEED_MY_BIDS } from "../my-bids/my-bids-table";
 import {
   DEFAULT_PROJECT_ATTACHMENTS,
-  MessageRequestorPanel,
   ProjectAttachmentItem,
   ProjectAttachmentsCard,
-  ProjectBackStrip,
 } from "../shared/project-detail-shell";
 
 interface BidSubmissionViewProps {
@@ -18,14 +18,28 @@ interface BidSubmissionViewProps {
 }
 
 export function BidSubmissionView({ requestId = "10001" }: BidSubmissionViewProps) {
-  const [activeTab, setActiveTab] = useState<"info" | "message">("info");
+  const router = useRouter();
+  const decodedId = decodeURIComponent(requestId);
+
+  const matchedProject = SEED_PROJECTS.find((p) => p.id === decodedId);
+  const matchedBid = SEED_MY_BIDS.find((b) => b.id === decodedId);
+
+  const displayId = matchedBid?.id ?? matchedProject?.id ?? decodedId;
+  const displayTitle =
+    matchedBid?.requestTitle ??
+    matchedProject?.requestTitle ??
+    "Unarmed Security Services";
+
   const [isEditing, setIsEditing] = useState(false);
+  const [isDirty, setIsDirty] = useState(false);
+  const [modalStep, setModalStep] = useState<"confirm" | "success" | null>(null);
+
   const [attachments, setAttachments] = useState<ProjectAttachmentItem[]>(
     DEFAULT_PROJECT_ATTACHMENTS
   );
-
-  const project =
-    SEED_PROJECTS.find((p) => p.id === requestId) ?? SEED_PROJECTS[0];
+  const [savedAttachments, setSavedAttachments] = useState<ProjectAttachmentItem[]>(
+    DEFAULT_PROJECT_ATTACHMENTS
+  );
 
   const [companyInfo, setCompanyInfo] = useState({
     companyName: "Business 444-567",
@@ -33,6 +47,7 @@ export function BidSubmissionView({ requestId = "10001" }: BidSubmissionViewProp
     officeCityStateZip: "",
     website: "",
   });
+  const [savedCompanyInfo, setSavedCompanyInfo] = useState(companyInfo);
 
   const [contactInfo, setContactInfo] = useState({
     name: "Yevgeniy Semenduyev",
@@ -40,9 +55,46 @@ export function BidSubmissionView({ requestId = "10001" }: BidSubmissionViewProp
     phone: "732-518-4794",
     email: "someonestsomeone62@gmail.com",
   });
+  const [savedContactInfo, setSavedContactInfo] = useState(contactInfo);
+
+  const [bidderMessage, setBidderMessage] = useState("");
+  const [savedBidderMessage, setSavedBidderMessage] = useState("");
+
+  const handleStartEdit = () => {
+    setSavedAttachments(attachments);
+    setSavedCompanyInfo(companyInfo);
+    setSavedContactInfo(contactInfo);
+    setSavedBidderMessage(bidderMessage);
+    setIsDirty(false);
+    setIsEditing(true);
+  };
+
+  const handleSaveEdit = () => {
+    setSavedAttachments(attachments);
+    setSavedCompanyInfo(companyInfo);
+    setSavedContactInfo(contactInfo);
+    setSavedBidderMessage(bidderMessage);
+    setIsDirty(false);
+    setIsEditing(false);
+  };
+
+  const handleCancelEdit = () => {
+    setAttachments(savedAttachments);
+    setCompanyInfo(savedCompanyInfo);
+    setContactInfo(savedContactInfo);
+    setBidderMessage(savedBidderMessage);
+    setIsDirty(false);
+    setIsEditing(false);
+  };
 
   const handleAddAttachment = (item: ProjectAttachmentItem) => {
     setAttachments((prev) => [...prev, item]);
+    setIsDirty(true);
+  };
+
+  const handleDeleteAttachment = (id: string) => {
+    setAttachments((prev) => prev.filter((item) => item.id !== id));
+    setIsDirty(true);
   };
 
   return (
@@ -51,204 +103,308 @@ export function BidSubmissionView({ requestId = "10001" }: BidSubmissionViewProp
 
       <main className="w-full px-4 pt-3 pb-6 flex-1">
         <div className="ba-project-detail-shell ba-project-detail-shell--equal">
-          <ProjectBackStrip
-            backHref="/bidder/search-requests"
-            activeTab={activeTab}
-            onSelectTab={setActiveTab}
-            rightSlot={
-              activeTab === "info" ? (
-                <button
-                  type="button"
-                  onClick={() => setIsEditing((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
-                    isEditing
-                      ? "bg-gradient-to-b from-[#e6eef2] to-[#c5d5de] text-[#244357] border-[#93abb9]"
-                      : "bg-gradient-to-b from-[#f9fcfd] to-[#d5e0e6] text-[#20445b] border-[#aabcc6] hover:brightness-105"
-                  }`}
-                >
-                  {isEditing ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Done Editing</span>
-                    </>
-                  ) : (
-                    <>
-                      <Edit3 className="w-3.5 h-3.5" />
-                      <span>Edit</span>
-                    </>
-                  )}
-                </button>
-              ) : null
-            }
-          />
+          {/* Top Strip matching Maximal_Homepage_White_Proposal_Title (2).html */}
+          <div className="ba-project-back-strip">
+            <Link
+              href="/bidder/search-requests"
+              title="Back to all available projects"
+              aria-label="Back to all available projects"
+              className="ba-back-icon-btn"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
+            </Link>
 
-          {activeTab === "message" ? (
-            <MessageRequestorPanel requestorName={project.companyName} />
-          ) : (
-            <>
-              {/* Column 1: Attachments */}
-              <div className="ba-project-col">
-                <ProjectAttachmentsCard
-                  attachments={attachments}
-                  allowAdd
-                  onAddAttachment={handleAddAttachment}
+            <div className="ba-proposal-title-pill" role="heading" aria-level={1}>
+              <FileText className="w-3.5 h-3.5 flex-none" strokeWidth={1.8} />
+              <span className="whitespace-nowrap flex-none">
+                Proposal for {displayId}
+              </span>
+              <span className="ba-proposal-title-divider" aria-hidden="true" />
+              <span className="truncate">{displayTitle}</span>
+            </div>
+
+            <div className="ml-auto flex items-center gap-2 flex-none">
+              {isEditing ? (
+                <>
+                  <button
+                    type="button"
+                    disabled={!isDirty}
+                    onClick={handleSaveEdit}
+                    className="ba-proposal-btn"
+                  >
+                    Save
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCancelEdit}
+                    className="ba-proposal-btn"
+                  >
+                    Cancel
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleStartEdit}
+                    className="ba-proposal-btn"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalStep("confirm")}
+                    className="ba-proposal-btn ba-proposal-btn--primary"
+                  >
+                    Submit Proposal
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Column 1: Attachments */}
+          <div className="ba-project-col">
+            <ProjectAttachmentsCard
+              icon="paperclip"
+              attachments={attachments}
+              allowAdd={isEditing}
+              allowDelete={isEditing}
+              onAddAttachment={handleAddAttachment}
+              onDeleteAttachment={handleDeleteAttachment}
+            />
+          </div>
+
+          {/* Column 2: Company Information */}
+          <section className="ba-detail-card">
+            <h2 className="profile-heading">Company Information</h2>
+            <div className="ba-detail-grid ba-detail-grid--single">
+              <label>
+                <span>Company Name</span>
+                <input
+                  type="text"
+                  aria-label="Company Name"
+                  value={companyInfo.companyName}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setCompanyInfo((prev) => ({
+                      ...prev,
+                      companyName: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
                 />
-              </div>
+              </label>
 
-              {/* Column 2: Company Information */}
-              <section className="ba-detail-card">
-                <h2 className="profile-heading">Company Information</h2>
-                <div className="ba-detail-grid ba-detail-grid--single">
-                  <label>
-                    <span>Company Name</span>
-                    <input
-                      type="text"
-                      aria-label="Company Name"
-                      value={companyInfo.companyName}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setCompanyInfo((prev) => ({
-                          ...prev,
-                          companyName: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    <span>Office Address</span>
-                    <input
-                      type="text"
-                      aria-label="Office Address"
-                      placeholder="Not provided"
-                      value={companyInfo.officeAddress}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setCompanyInfo((prev) => ({
-                          ...prev,
-                          officeAddress: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    <span>Office City, State, and Zip Code</span>
-                    <input
-                      type="text"
-                      aria-label="Office City, State, and Zip Code"
-                      placeholder="Not provided"
-                      value={companyInfo.officeCityStateZip}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setCompanyInfo((prev) => ({
-                          ...prev,
-                          officeCityStateZip: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    <span>Website</span>
-                    <input
-                      type="text"
-                      aria-label="Website"
-                      placeholder="Not provided"
-                      value={companyInfo.website}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setCompanyInfo((prev) => ({
-                          ...prev,
-                          website: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-                </div>
-              </section>
-
-              {/* Column 3: Bidder Contact Information */}
-              <section className="ba-detail-card">
-                <h2 className="profile-heading">Bidder Contact Information</h2>
-                <div className="ba-detail-grid ba-detail-grid--single">
-                  <label>
-                    <span>Name</span>
-                    <input
-                      type="text"
-                      aria-label="Name"
-                      value={contactInfo.name}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setContactInfo((prev) => ({
-                          ...prev,
-                          name: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    <span>Title</span>
-                    <input
-                      type="text"
-                      aria-label="Title"
-                      value={contactInfo.title}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setContactInfo((prev) => ({
-                          ...prev,
-                          title: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    <span>Phone Number</span>
-                    <input
-                      type="text"
-                      aria-label="Phone Number"
-                      value={contactInfo.phone}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setContactInfo((prev) => ({
-                          ...prev,
-                          phone: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-
-                  <label>
-                    <span>Email</span>
-                    <input
-                      type="email"
-                      aria-label="Email"
-                      value={contactInfo.email}
-                      readOnly={!isEditing}
-                      onChange={(e) =>
-                        setContactInfo((prev) => ({
-                          ...prev,
-                          email: e.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-                </div>
-              </section>
-
-              {/* Bottom Action Area with Confirmation Modal */}
-              <div className="col-span-full">
-                <BidSubmitFooter
-                  requestId={requestId}
-                  onCancelHref="/bidder/search-requests"
+              <label>
+                <span>Office Address</span>
+                <input
+                  type="text"
+                  aria-label="Office Address"
+                  placeholder="Not provided"
+                  value={companyInfo.officeAddress}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setCompanyInfo((prev) => ({
+                      ...prev,
+                      officeAddress: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
                 />
-              </div>
-            </>
-          )}
+              </label>
+
+              <label>
+                <span>Office City, State, and Zip Code</span>
+                <input
+                  type="text"
+                  aria-label="Office City, State, and Zip Code"
+                  placeholder="Not provided"
+                  value={companyInfo.officeCityStateZip}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setCompanyInfo((prev) => ({
+                      ...prev,
+                      officeCityStateZip: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
+                />
+              </label>
+
+              <label>
+                <span>Website</span>
+                <input
+                  type="text"
+                  aria-label="Website"
+                  placeholder="Not provided"
+                  value={companyInfo.website}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setCompanyInfo((prev) => ({
+                      ...prev,
+                      website: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
+                />
+              </label>
+            </div>
+          </section>
+
+          {/* Column 3: Bidder Contact Information */}
+          <section className="ba-detail-card">
+            <h2 className="profile-heading">Bidder Contact Information</h2>
+            <div className="ba-detail-grid ba-detail-grid--single">
+              <label>
+                <span>Name</span>
+                <input
+                  type="text"
+                  aria-label="Name"
+                  value={contactInfo.name}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setContactInfo((prev) => ({
+                      ...prev,
+                      name: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
+                />
+              </label>
+
+              <label>
+                <span>Title</span>
+                <input
+                  type="text"
+                  aria-label="Title"
+                  value={contactInfo.title}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setContactInfo((prev) => ({
+                      ...prev,
+                      title: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
+                />
+              </label>
+
+              <label>
+                <span>Phone Number</span>
+                <input
+                  type="text"
+                  aria-label="Phone Number"
+                  value={contactInfo.phone}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setContactInfo((prev) => ({
+                      ...prev,
+                      phone: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
+                />
+              </label>
+
+              <label>
+                <span>Email</span>
+                <input
+                  type="email"
+                  aria-label="Email"
+                  value={contactInfo.email}
+                  readOnly={!isEditing}
+                  onChange={(e) => {
+                    setContactInfo((prev) => ({
+                      ...prev,
+                      email: e.target.value,
+                    }));
+                    setIsDirty(true);
+                  }}
+                />
+              </label>
+            </div>
+          </section>
+
+          {/* Bottom Full-Width Card: Message from the Bidder */}
+          <section className="col-span-full ba-detail-card">
+            <h2 className="profile-heading">Message from the Bidder</h2>
+            <textarea
+              aria-label="Message from the Bidder"
+              placeholder="Write a brief introduction to the requestor..."
+              value={bidderMessage}
+              readOnly={!isEditing}
+              onChange={(e) => {
+                setBidderMessage(e.target.value);
+                setIsDirty(true);
+              }}
+              className="w-full min-h-[100px] rounded-[9px] border border-[#c2d0d9] bg-gradient-to-b from-white to-[#f8fafb] p-2.5 text-xs text-[#27353d] placeholder:text-[#6d8494] outline-none resize-y focus:bg-white focus:border-[#4e9bc0] focus:ring-2 focus:ring-[#4e9bc0]/20"
+            />
+          </section>
         </div>
       </main>
+
+      {/* Confirm Proposal Submission Modal */}
+      {modalStep === "confirm" && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#13232f]/50 backdrop-blur-[2px]"
+          onClick={() => setModalStep(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl border border-[#d6e2e9] w-full max-w-[400px] p-6 text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-[17px] font-bold text-[#1d2e3a] mb-2">
+              Confirm Proposal Submission
+            </h3>
+            <p className="text-xs text-[#4a6270] leading-relaxed mb-5">
+              Are you sure you want to submit your proposal to the requestor?
+            </p>
+            <div className="flex justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setModalStep(null)}
+                className="ba-proposal-btn"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => setModalStep("success")}
+                className="ba-proposal-btn ba-proposal-btn--primary"
+              >
+                Submit Proposal
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Proposal Submitted Success Modal */}
+      {modalStep === "success" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#13232f]/50 backdrop-blur-[2px]">
+          <div className="bg-white rounded-2xl shadow-2xl border border-[#d6e2e9] w-full max-w-[380px] p-6 text-center space-y-4">
+            <div className="w-12 h-12 rounded-full bg-[#e6f5eb] text-[#1c7c43] mx-auto flex items-center justify-center">
+              <Check className="w-6 h-6" strokeWidth={2.5} />
+            </div>
+            <p className="text-[15px] font-bold text-[#1d2e3a] leading-snug">
+              Your proposal has been successfully submitted.
+            </p>
+            <div>
+              <button
+                type="button"
+                onClick={() => {
+                  setModalStep(null);
+                  router.push("/bidder/search-requests");
+                }}
+                className="ba-proposal-btn ba-proposal-btn--primary min-w-[84px]"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

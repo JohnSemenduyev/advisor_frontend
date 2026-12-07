@@ -50,18 +50,18 @@ export function ActiveRequestsCard({
     sortKey === key ? (sortAsc ? "ascending" : "descending") : "none";
 
   return (
-    <section className="request-panel">
-      <div className="request-heading">
-        <h2>
-          <span className="request-icon" aria-hidden="true">
-            <FileText />
+    <section className="request-panel profile-panel h-full">
+      <div className="flex items-center justify-between min-h-[38px] pb-2.5 mb-3 border-b border-[#dfe6e9]">
+        <h2 className="profile-heading !mb-0">
+          <span className="profile-heading-icon" aria-hidden="true">
+            <FileText className="w-4 h-4 text-[#24475a]" />
           </span>
           <span>Active Service Requests</span>
         </h2>
 
         <Link
           href="/requestor/requests/new"
-          className="request-button"
+          className="request-button !min-h-[25px] !px-2.5 !py-1 !text-[11px] !rounded-lg"
           title="Post a new service request"
         >
           <span>⊕</span>

@@ -24,7 +24,7 @@ export interface MyBidRecord {
 }
 
 // Exact submitted bids from client reference HTML (Maximal_Homepage_Lighter_Done_Readonly_Profile.html)
-const SEED_MY_BIDS: MyBidRecord[] = [
+export const SEED_MY_BIDS: MyBidRecord[] = [
   {
     id: "RFQ-2026-1042",
     companyName: "Atlantic Distribution Group",
