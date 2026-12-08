@@ -2455,6 +2455,9 @@
 .ba-detail-grid input[readonly],
 .ba-detail-grid textarea[readonly] {
   cursor: default;
+  pointer-events: none;
+  user-select: none;
+  caret-color: transparent;
 }
 
 .ba-detail-grid input:not([readonly]):focus,

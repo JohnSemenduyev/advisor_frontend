@@ -38,6 +38,7 @@ export function MakeNewRequestView() {
   const [savedOrgInfo, setSavedOrgInfo] = useState(orgInfo);
 
   const [attachments, setAttachments] = useState<ProjectAttachmentItem[]>([]);
+  const [savedAttachments, setSavedAttachments] = useState<ProjectAttachmentItem[]>([]);
 
   const [generalInfo, setGeneralInfo] = useState({
     projectName: "",
@@ -45,31 +46,40 @@ export function MakeNewRequestView() {
     location: "",
     description: "",
   });
+  const [savedGeneralInfo, setSavedGeneralInfo] = useState(generalInfo);
 
   const handleStartEdit = () => {
     setSavedOrgInfo(orgInfo);
+    setSavedAttachments(attachments);
+    setSavedGeneralInfo(generalInfo);
     setIsDirty(false);
     setIsEditing(true);
   };
 
   const handleSaveEdit = () => {
     setSavedOrgInfo(orgInfo);
+    setSavedAttachments(attachments);
+    setSavedGeneralInfo(generalInfo);
     setIsDirty(false);
     setIsEditing(false);
   };
 
   const handleCancelEdit = () => {
     setOrgInfo(savedOrgInfo);
+    setAttachments(savedAttachments);
+    setGeneralInfo(savedGeneralInfo);
     setIsDirty(false);
     setIsEditing(false);
   };
 
   const handleAddAttachment = (item: ProjectAttachmentItem) => {
     setAttachments((prev) => [...prev, item]);
+    setIsDirty(true);
   };
 
   const handleDeleteAttachment = (id: string) => {
     setAttachments((prev) => prev.filter((item) => item.id !== id));
+    setIsDirty(true);
   };
 
   const handleSubmitClick = () => {
@@ -263,8 +273,8 @@ export function MakeNewRequestView() {
             <ProjectAttachmentsCard
               icon="paperclip"
               attachments={attachments}
-              allowAdd
-              allowDelete={attachments.length > 0}
+              allowAdd={isEditing}
+              allowDelete={isEditing && attachments.length > 0}
               onAddAttachment={handleAddAttachment}
               onDeleteAttachment={handleDeleteAttachment}
             />
@@ -287,11 +297,14 @@ export function MakeNewRequestView() {
                     type="text"
                     placeholder="Enter project name"
                     value={generalInfo.projectName}
+                    readOnly={!isEditing}
+                    tabIndex={isEditing ? undefined : -1}
                     onChange={(e) => {
                       setGeneralInfo((prev) => ({
                         ...prev,
                         projectName: e.target.value,
                       }));
+                      setIsDirty(true);
                       if (errorMsg) setErrorMsg(null);
                     }}
                   />
@@ -303,11 +316,14 @@ export function MakeNewRequestView() {
                     type="text"
                     placeholder="Enter industry"
                     value={generalInfo.industry}
+                    readOnly={!isEditing}
+                    tabIndex={isEditing ? undefined : -1}
                     onChange={(e) => {
                       setGeneralInfo((prev) => ({
                         ...prev,
                         industry: e.target.value,
                       }));
+                      setIsDirty(true);
                       if (errorMsg) setErrorMsg(null);
                     }}
                   />
@@ -319,11 +335,14 @@ export function MakeNewRequestView() {
                     type="text"
                     placeholder="Enter project location"
                     value={generalInfo.location}
+                    readOnly={!isEditing}
+                    tabIndex={isEditing ? undefined : -1}
                     onChange={(e) => {
                       setGeneralInfo((prev) => ({
                         ...prev,
                         location: e.target.value,
                       }));
+                      setIsDirty(true);
                       if (errorMsg) setErrorMsg(null);
                     }}
                   />
@@ -334,11 +353,14 @@ export function MakeNewRequestView() {
                   <textarea
                     placeholder="Enter project description"
                     value={generalInfo.description}
+                    readOnly={!isEditing}
+                    tabIndex={isEditing ? undefined : -1}
                     onChange={(e) => {
                       setGeneralInfo((prev) => ({
                         ...prev,
                         description: e.target.value,
                       }));
+                      setIsDirty(true);
                       if (errorMsg) setErrorMsg(null);
                     }}
                     className="flex-1"
