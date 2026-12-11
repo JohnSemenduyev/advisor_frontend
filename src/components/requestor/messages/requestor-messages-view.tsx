@@ -14,7 +14,7 @@ export function RequestorMessagesView() {
   const [conversations, setConversations] = useState<RequestorConversation[]>(
     INITIAL_REQUESTOR_CONVERSATIONS
   );
-  const [selectedId, setSelectedId] = useState<string | null>("conv-10001");
+  const [selectedId, setSelectedId] = useState<string | null>("conv-2897398");
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   const selectedConversation =

@@ -25,14 +25,14 @@ interface RequestHistoryCardProps {
 export function RequestHistoryCard({
   history = [
     {
-      id: "10003",
+      id: "6384912",
       title: "Guard Services",
       bidsReceived: 11,
       bidAccepted: "John Semenduyev, Maximal Security Services",
       rating: 0,
     },
     {
-      id: "10004",
+      id: "8152047",
       title: "Maintenance",
       bidsReceived: 10,
       bidAccepted: "John Semenduyev, Maximal Security Services",

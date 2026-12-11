@@ -17,7 +17,7 @@ interface BidSubmissionViewProps {
   requestId?: string;
 }
 
-export function BidSubmissionView({ requestId = "10001" }: BidSubmissionViewProps) {
+export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewProps) {
   const router = useRouter();
   const decodedId = decodeURIComponent(requestId);
 

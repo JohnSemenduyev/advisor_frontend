@@ -49,8 +49,8 @@ export interface RequestData {
 }
 
 export const SEED_REQUESTS_MAP: Record<string, RequestData> = {
-  "10001": {
-    requestId: "10001",
+  "2897398": {
+    requestId: "2897398",
     requestTitle: "Norfolk Guard Services",
     requestDescription:
       "Security guard services for our corporate headquarters. Seeking 24/7 unarmed security with professional and reliable officers.",
@@ -298,8 +298,8 @@ export const SEED_REQUESTS_MAP: Record<string, RequestData> = {
       },
     ],
   },
-  "10002": {
-    requestId: "10002",
+  "4719204": {
+    requestId: "4719204",
     requestTitle: "Commercial Maintenance & HVAC",
     requestDescription:
       "Comprehensive quarterly HVAC maintenance, filter replacements, and rapid 24-hour on-call mechanical repair services.",
@@ -363,10 +363,10 @@ export function getRequestData(requestId: string): RequestData {
   // Fallback template for any other request ID
   return {
     requestId,
-    requestTitle: `Request #${requestId}`,
+    requestTitle: `Request ${requestId}`,
     requestDescription: "Service request description and requirements.",
     location: "New Jersey, USA",
     bidDueDate: "05/30/2026",
-    bids: SEED_REQUESTS_MAP["10001"].bids,
+    bids: SEED_REQUESTS_MAP["2897398"].bids,
   };
 }

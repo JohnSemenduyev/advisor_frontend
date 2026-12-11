@@ -57,8 +57,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     dateTime: "08/31/2026 - 11:33 AM",
     boldEntity: "Maximal Security Services",
     textSuffix: "has submitted a bid for your request:",
-    requestId: "10001",
-    requestTitle: "10001 - Norfolk Guard Services",
+    requestId: "2897398",
+    requestTitle: "2897398 - Norfolk Guard Services",
     actionLabel: "View Bid",
     actionType: "view_bid",
     bidDetails: {
@@ -73,8 +73,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     textPrefix: "You have accepted the bid from",
     boldEntity: "Guardian Pros",
     textSuffix: "for request:",
-    requestId: "10002",
-    requestTitle: "10002 - Warehouse Security",
+    requestId: "4719204",
+    requestTitle: "4719204 - Warehouse Security",
     actionLabel: "View Request",
     actionType: "view_request",
   },
@@ -83,8 +83,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     dateTime: "08/28/2026 - 10:42 AM",
     boldEntity: "Creative Logistics",
     textSuffix: "has sent you a message regarding request:",
-    requestId: "10001",
-    requestTitle: "10001 - Norfolk Guard Services",
+    requestId: "2897398",
+    requestTitle: "2897398 - Norfolk Guard Services",
     actionLabel: "View Message",
     actionType: "view_message",
   },
@@ -93,8 +93,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     dateTime: "08/27/2026 - 04:21 PM",
     boldEntity: "Titan Security Group",
     textSuffix: "has submitted a bid for your request:",
-    requestId: "10001",
-    requestTitle: "10001 - Norfolk Guard Services",
+    requestId: "2897398",
+    requestTitle: "2897398 - Norfolk Guard Services",
     actionLabel: "View Bid",
     actionType: "view_bid",
     bidDetails: {
@@ -107,8 +107,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     id: "notif-5",
     dateTime: "08/27/2026 - 09:00 AM",
     textPrefix: "Reminder: Bidding period for request",
-    requestTitle: "10001 - Norfolk Guard Services",
-    requestId: "10001",
+    requestTitle: "2897398 - Norfolk Guard Services",
+    requestId: "2897398",
     textSuffix: "ends on 08/30/2026.",
     actionLabel: "View Request",
     actionType: "view_request",
@@ -118,8 +118,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     dateTime: "08/25/2026 - 02:17 PM",
     boldEntity: "Secure Solutions LLC",
     textSuffix: "has submitted a bid for your request:",
-    requestId: "10001",
-    requestTitle: "10001 - Norfolk Guard Services",
+    requestId: "2897398",
+    requestTitle: "2897398 - Norfolk Guard Services",
     actionLabel: "View Bid",
     actionType: "view_bid",
     bidDetails: {
@@ -133,8 +133,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     dateTime: "08/24/2026 - 11:06 AM",
     boldEntity: "Mark Reynolds (Creative Logistics)",
     textSuffix: "has sent you a message regarding request:",
-    requestId: "10003",
-    requestTitle: "10003 - Event Security",
+    requestId: "6384912",
+    requestTitle: "6384912 - Event Security",
     actionLabel: "View Message",
     actionType: "view_message",
   },
@@ -142,8 +142,8 @@ const SEED_NOTIFICATIONS: RequestorNotificationItem[] = [
     id: "notif-8",
     dateTime: "08/20/2026 - 08:00 AM",
     textPrefix: "A new service request has been published:",
-    requestTitle: "10003 - Event Security",
-    requestId: "10003",
+    requestTitle: "6384912 - Event Security",
+    requestId: "6384912",
     actionLabel: "View Request",
     actionType: "view_request",
   },
@@ -353,7 +353,7 @@ export function RequestorNotificationsView() {
                               href={`/requestor/requests/${item.requestId}`}
                               className="ba-id-link hover:underline ml-1"
                             >
-                              {item.requestTitle || `Request #${item.requestId}`}
+                              {item.requestTitle || `Request ${item.requestId}`}
                             </Link>
                           )}
                         </div>

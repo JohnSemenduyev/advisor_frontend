@@ -52,7 +52,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-1",
     dateTime: "03/31/2026 - 11:33am",
     text: "Your bid to the following request has been successfully submitted: ",
-    requestId: "10001",
+    requestId: "2897398",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -60,7 +60,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-2",
     dateTime: "04/11/2026 - 12:01am",
     text: "Your bid to the following request has been accepted: ",
-    requestId: "10001",
+    requestId: "2897398",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -82,7 +82,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-5",
     dateTime: "04/16/2026 - 09:15am",
     text: "Your bid to the following request has been successfully submitted: ",
-    requestId: "10002",
+    requestId: "4719204",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -90,7 +90,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-6",
     dateTime: "04/18/2026 - 14:22pm",
     text: "New RFP matching your industry preferences has been published: ",
-    requestId: "10003",
+    requestId: "6384912",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -98,7 +98,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-7",
     dateTime: "04/20/2026 - 10:45am",
     text: "Buyer has posted an addendum to service request: ",
-    requestId: "10001",
+    requestId: "2897398",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -106,7 +106,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-8",
     dateTime: "04/22/2026 - 16:30pm",
     text: "Your bid submission confirmation for request: ",
-    requestId: "10004",
+    requestId: "8152047",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -114,7 +114,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-9",
     dateTime: "04/25/2026 - 11:00am",
     text: "Your bid has been shortlisted for client review: ",
-    requestId: "10002",
+    requestId: "4719204",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -129,7 +129,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-11",
     dateTime: "05/01/2026 - 08:30am",
     text: "Your bid to the following request has been successfully submitted: ",
-    requestId: "10005",
+    requestId: "3946185",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -137,7 +137,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-12",
     dateTime: "05/03/2026 - 15:40pm",
     text: "Contract award notification has been issued for request: ",
-    requestId: "10003",
+    requestId: "6384912",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -152,7 +152,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-14",
     dateTime: "05/08/2026 - 09:50am",
     text: "Your bid to the following request has been accepted: ",
-    requestId: "10004",
+    requestId: "8152047",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -160,7 +160,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-15",
     dateTime: "05/10/2026 - 16:05pm",
     text: "A message was received regarding active project: ",
-    requestId: "10001",
+    requestId: "2897398",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -175,7 +175,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-17",
     dateTime: "05/15/2026 - 14:00pm",
     text: "Your bid to the following request has been successfully submitted: ",
-    requestId: "10006",
+    requestId: "5620839",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -183,7 +183,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-18",
     dateTime: "05/18/2026 - 11:35am",
     text: "New tender opportunity posted in your primary operational region",
-    requestId: "10007",
+    requestId: "7491326",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -191,7 +191,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-19",
     dateTime: "05/20/2026 - 17:15pm",
     text: "Pre-bid conference scheduled for request: ",
-    requestId: "10005",
+    requestId: "3946185",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -206,7 +206,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-21",
     dateTime: "05/25/2026 - 12:45pm",
     text: "Your bid to the following request has been successfully submitted: ",
-    requestId: "10008",
+    requestId: "9183745",
     actionType: "view_bid",
     actionLabel: "View Bid",
   },
@@ -214,7 +214,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-22",
     dateTime: "05/28/2026 - 15:20pm",
     text: "Buyer requested additional pricing clarification for request: ",
-    requestId: "10006",
+    requestId: "5620839",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -229,7 +229,7 @@ const SEED_NOTIFICATIONS: NotificationItem[] = [
     id: "notif-24",
     dateTime: "06/04/2026 - 11:30am",
     text: "Your bid to the following request has been accepted: ",
-    requestId: "10007",
+    requestId: "7491326",
     actionType: "contact_buyer",
     actionLabel: "Contact Buyer",
   },
@@ -595,7 +595,7 @@ export function NotificationsTable() {
                 <h3 className="text-lg font-bold text-[#1a4463]">
                   Submitted Bid Details
                 </h3>
-                <p className="text-xs text-[#6e8492]">Request ID #10001</p>
+                <p className="text-xs text-[#6e8492]">Request ID 2897398</p>
               </div>
             </div>
 
@@ -665,7 +665,7 @@ export function NotificationsTable() {
                 <h3 className="text-lg font-bold text-[#203440]">
                   Contact Buyer: Creative Logistics
                 </h3>
-                <p className="text-xs text-[#6e8492]">Re: Request #10001 (Accepted Bid)</p>
+                <p className="text-xs text-[#6e8492]">Re: Request 2897398 (Accepted Bid)</p>
               </div>
             </div>
 

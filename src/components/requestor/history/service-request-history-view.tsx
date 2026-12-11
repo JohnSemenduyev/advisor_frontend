@@ -39,7 +39,7 @@ export interface HistoryServiceRequestRecord {
 
 const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
   {
-    id: "10001",
+    id: "2897398",
     title: "Norfolk Guard Services",
     state: "New Jersey",
     city: "Edison",
@@ -53,7 +53,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     description: "24/7 armed and unarmed patrol for commercial industrial complex.",
   },
   {
-    id: "10002",
+    id: "4719204",
     title: "Commercial Maintenance & HVAC",
     state: "New Jersey",
     city: "Paramus",
@@ -67,7 +67,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     description: "Preventative quarterly HVAC inspection and on-call facility repairs.",
   },
   {
-    id: "10003",
+    id: "6384912",
     title: "Guard Services",
     state: "New York",
     city: "Manhattan",
@@ -79,7 +79,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     description: "High-rise executive protection, lobby screening, and visitor badge issuance.",
   },
   {
-    id: "10004",
+    id: "8152047",
     title: "Maintenance",
     state: "Pennsylvania",
     city: "Philadelphia",
@@ -93,7 +93,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     description: "Multi-facility access repair, overhead door servicing, and gate motor maintenance.",
   },
   {
-    id: "10005",
+    id: "3946185",
     title: "Janitorial & Deep Sanitization",
     state: "Massachusetts",
     city: "Boston",
@@ -105,7 +105,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     description: "After-hours deep cleaning, medical-grade sanitization, and green waste recycling.",
   },
   {
-    id: "10006",
+    id: "5620839",
     title: "Armed Courier & Logistics Escort",
     state: "Virginia",
     city: "Norfolk",
@@ -119,7 +119,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     description: "Armed escort for high-value container cargo transit between seaport and regional fulfillment center.",
   },
   {
-    id: "10007",
+    id: "7491326",
     title: "Biotech Laboratory Access Control",
     state: "New York",
     city: "White Plains",

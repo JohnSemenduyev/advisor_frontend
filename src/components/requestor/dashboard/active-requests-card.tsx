@@ -21,8 +21,8 @@ interface ActiveRequestsCardProps {
  */
 export function ActiveRequestsCard({
   requests = [
-    { id: "10001", title: "Guard Services", bidsReceived: 11, status: "Active" },
-    { id: "10002", title: "Maintenance", bidsReceived: 10, status: "Active" },
+    { id: "2897398", title: "Guard Services", bidsReceived: 11, status: "Active" },
+    { id: "4719204", title: "Maintenance", bidsReceived: 10, status: "Active" },
   ],
 }: ActiveRequestsCardProps) {
   const [data] = useState<ActiveRequestItem[]>(requests);

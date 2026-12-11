@@ -178,7 +178,7 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
             </Link>
 
             <span className="text-xs font-mono font-bold text-[#185a86] bg-[#eaf4fb] border border-[#c3ddf0] px-3 py-1 rounded-full shadow-2xs">
-              Request #{requestData.requestId}
+              Request {requestData.requestId}
             </span>
           </div>
 

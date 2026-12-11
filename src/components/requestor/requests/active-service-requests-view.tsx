@@ -34,7 +34,7 @@ export interface ActiveServiceRequestRecord {
 
 const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
   {
-    id: "10001",
+    id: "2897398",
     title: "Norfolk Guard Services",
     state: "New Jersey",
     city: "Edison",
@@ -46,7 +46,7 @@ const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
     description: "24/7 armed and unarmed patrol for commercial industrial complex.",
   },
   {
-    id: "10002",
+    id: "4719204",
     title: "Commercial Maintenance & HVAC",
     state: "New Jersey",
     city: "Paramus",
@@ -58,7 +58,7 @@ const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
     description: "Preventative quarterly HVAC inspection and on-call facility repairs.",
   },
   {
-    id: "10003",
+    id: "6384912",
     title: "Biotech Laboratory Access Control",
     state: "New York",
     city: "Manhattan",
@@ -70,7 +70,7 @@ const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
     description: "Biometric security installation and badge reader maintenance.",
   },
   {
-    id: "10004",
+    id: "8152047",
     title: "Maritime Cargo & Yard Patrol",
     state: "Pennsylvania",
     city: "Philadelphia",
@@ -82,7 +82,7 @@ const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
     description: "Port container yard supervision and freight escort services.",
   },
   {
-    id: "10005",
+    id: "3946185",
     title: "Janitorial & Deep Sanitization",
     state: "Massachusetts",
     city: "Boston",
@@ -94,7 +94,7 @@ const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
     description: "After-hours commercial office sanitization and green waste disposal.",
   },
   {
-    id: "10006",
+    id: "5620839",
     title: "Armed Courier & Logistics Escort",
     state: "Virginia",
     city: "Norfolk",
@@ -106,7 +106,7 @@ const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
     description: "High-value transit security and vault surveillance checks.",
   },
   {
-    id: "10007",
+    id: "7491326",
     title: "Corporate Headquarters Front Desk",
     state: "New York",
     city: "White Plains",
@@ -467,7 +467,7 @@ export function ActiveServiceRequestsView() {
                               href={`/requestor/requests/${item.id}`}
                               scroll={true}
                               className="ba-id-link hover:underline cursor-pointer"
-                              title={`View Request #${item.id}`}
+                              title={`View Request ${item.id}`}
                             >
                               {item.id}
                             </Link>

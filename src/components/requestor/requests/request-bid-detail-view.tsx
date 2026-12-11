@@ -28,7 +28,7 @@ export interface RequestBidDetailViewProps {
 }
 
 export function RequestBidDetailView({
-  requestId = "10001",
+  requestId = "2897398",
   bidId,
 }: RequestBidDetailViewProps) {
   const router = useRouter();

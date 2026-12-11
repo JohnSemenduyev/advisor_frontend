@@ -11,13 +11,13 @@ export const instant = false;
 
 export function generateStaticParams() {
   return [
-    { requestId: "10001" },
-    { requestId: "10002" },
-    { requestId: "10003" },
-    { requestId: "10004" },
-    { requestId: "10005" },
-    { requestId: "10006" },
-    { requestId: "10007" },
+    { requestId: "2897398" },
+    { requestId: "4719204" },
+    { requestId: "6384912" },
+    { requestId: "8152047" },
+    { requestId: "3946185" },
+    { requestId: "5620839" },
+    { requestId: "7491326" },
   ];
 }
 

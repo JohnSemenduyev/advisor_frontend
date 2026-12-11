@@ -39,7 +39,7 @@ export interface ProjectRecord {
 
 export const SEED_PROJECTS: ProjectRecord[] = [
   {
-    id: "10001",
+    id: "2897398",
     companyName: "Creative Logistics",
     requestTitle: "Norfolk Guard Services",
     state: "New Jersey",
@@ -50,7 +50,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Multi-point perimeter patrol and entry point access supervision for commercial fulfillment facility in Edison.",
   },
   {
-    id: "10002",
+    id: "4719204",
     companyName: "Pinnacle Security Solutions",
     requestTitle: "Access Control & Gate Automation",
     state: "New York",
@@ -61,7 +61,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Installation and turnkey integration of biometric vehicle gates and optical turnstiles.",
   },
   {
-    id: "10003",
+    id: "6384912",
     companyName: "Apex Metro Infrastructure",
     requestTitle: "Commercial Facility Patrol 24/7",
     state: "Texas",
@@ -72,7 +72,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Round-the-clock unarmed security personnel for four industrial distribution warehouses.",
   },
   {
-    id: "10004",
+    id: "8152047",
     companyName: "Vanguard Defense & Surveillance",
     requestTitle: "Perimeter CCTV System Overhaul",
     state: "California",
@@ -83,7 +83,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "High-definition thermal camera arrays with AI intrusion tracking along campus perimeter.",
   },
   {
-    id: "10005",
+    id: "3946185",
     companyName: "Keystone Property Logistics",
     requestTitle: "Warehouse Armed Guard Services",
     state: "Pennsylvania",
@@ -94,7 +94,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Licensed armed response team for high-value logistics inventory transfer depot.",
   },
   {
-    id: "10006",
+    id: "5620839",
     companyName: "Tri-State Retail Network",
     requestTitle: "Loss Prevention Specialist Team",
     state: "New Jersey",
@@ -105,7 +105,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Plainclothes asset protection and inventory shrinkage control across regional retail centers.",
   },
   {
-    id: "10007",
+    id: "7491326",
     companyName: "Harbor Point Logistics",
     requestTitle: "Maritime Security & Cargo Escort",
     state: "Virginia",
@@ -116,7 +116,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "TWIC-credentialed security personnel for container freight inspection and bonded escort.",
   },
   {
-    id: "10008",
+    id: "9183745",
     companyName: "Empire State Guarding",
     requestTitle: "High-Rise Commercial Concierge & Patrol",
     state: "New York",
@@ -127,7 +127,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Executive lobby security, visitor credentialing, and after-hours building inspection rounds.",
   },
   {
-    id: "10009",
+    id: "1847293",
     companyName: "Lone Star Defense Systems",
     requestTitle: "Critical Infrastructure Perimeter Defense",
     state: "Texas",
@@ -138,7 +138,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Armed physical surveillance and biometric access gate monitoring for regional energy hub.",
   },
   {
-    id: "10010",
+    id: "3579142",
     companyName: "Bay Area Facility Guardians",
     requestTitle: "Data Center Physical Security Ops",
     state: "California",
@@ -149,7 +149,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "24/7 server floor escort, biometric cage logging, and strict two-factor visitor authorization.",
   },
   {
-    id: "10011",
+    id: "5284619",
     companyName: "Liberty Protection Bureau",
     requestTitle: "Regional Transit Terminal Officers",
     state: "Pennsylvania",
@@ -160,7 +160,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Crowd flow supervision, platform patrol, and lost property checkpoint administration.",
   },
   {
-    id: "10012",
+    id: "6937481",
     companyName: "Garden State Asset Safety",
     requestTitle: "Automated Distribution Center Security",
     state: "New Jersey",
@@ -171,7 +171,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Fleet gate clearance, driver sign-in, and seal verification for e-commerce distribution.",
   },
   {
-    id: "10013",
+    id: "8462930",
     companyName: "Alamo Security Network",
     requestTitle: "Hospitality Campus Night Patrol",
     state: "Texas",
@@ -182,7 +182,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Resort boundary supervision, guest escort service, and parking lot mobile rover checks.",
   },
   {
-    id: "10014",
+    id: "2749518",
     companyName: "Pacific Coast Safeguard",
     requestTitle: "Biotech Laboratory Access Control",
     state: "California",
@@ -193,7 +193,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Cleanroom vestibule access screening, visitor badge management, and hazardous storage lockups.",
   },
   {
-    id: "10015",
+    id: "4193857",
     companyName: "Patriot Guard Operations",
     requestTitle: "Municipal Government Complex Security",
     state: "Virginia",
@@ -204,7 +204,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Metal detector screening, council chambers security, and courthouse perimeter observation.",
   },
   {
-    id: "10016",
+    id: "7824603",
     companyName: "Metroplex Asset Watch",
     requestTitle: "Intermodal Rail Yard Security",
     state: "Texas",
@@ -215,7 +215,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Rail spur perimeter patrol, anti-trespassing measures, and equipment container checks.",
   },
   {
-    id: "10017",
+    id: "9351824",
     companyName: "Tri-County Patrol Services",
     requestTitle: "University Campus Student Safety Escort",
     state: "New York",
@@ -226,7 +226,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Evening campus safety escorts, emergency blue light dispatch response, and dorm check-ins.",
   },
   {
-    id: "10018",
+    id: "1593748",
     companyName: "Highland Security Partners",
     requestTitle: "Financial Center Vault & Teller Watch",
     state: "New Jersey",
@@ -237,7 +237,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Armed banking hall presence, cash transit escort oversight, and employee door verification.",
   },
   {
-    id: "10019",
+    id: "3184926",
     companyName: "Silicon Perimeter Group",
     requestTitle: "Hardware R&D Facility Protection",
     state: "California",
@@ -248,7 +248,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "NDA-level visitor escort, prototype room access logs, and 24/7 CCTV system operation.",
   },
   {
-    id: "10020",
+    id: "6472819",
     companyName: "Delaware Valley Security",
     requestTitle: "Pharmaceutical Cold Chain Protection",
     state: "Pennsylvania",
@@ -259,7 +259,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Vaccine depot entry logging, refrigeration alarm response, and secure driver dispatch.",
   },
   {
-    id: "10021",
+    id: "8934712",
     companyName: "Austin Metro Guarding",
     requestTitle: "Semiconductor Fabrication Security",
     state: "Texas",
@@ -270,7 +270,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Cleanroom airlock badge enforcement, chemical yard patrol, and hazmat gate control.",
   },
   {
-    id: "10022",
+    id: "2468135",
     companyName: "Northstar Facility Protection",
     requestTitle: "Industrial Park Gatehouse Sentry",
     state: "New York",
@@ -281,7 +281,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Vehicle weight station check, cargo bill verification, and barrier arm operations.",
   },
   {
-    id: "10023",
+    id: "5739204",
     companyName: "Gold Coast Security Solutions",
     requestTitle: "Luxury Residential Tower Concierge",
     state: "California",
@@ -292,7 +292,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Resident package handling, guest announcement, and subterranean garage CCTV rounds.",
   },
   {
-    id: "10024",
+    id: "7182946",
     companyName: "Commonwealth Asset Sentry",
     requestTitle: "Convention Hall Event Security Staff",
     state: "Virginia",
@@ -303,7 +303,7 @@ export const SEED_PROJECTS: ProjectRecord[] = [
     description: "Exhibition ticket scanning, VIP backstage access monitoring, and emergency exit clearance.",
   },
   {
-    id: "10025",
+    id: "9648271",
     companyName: "Keystone Logistics Security",
     requestTitle: "Regional Air Cargo Facility Escort",
     state: "Pennsylvania",
@@ -874,7 +874,7 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                   Submit Bid Proposal
                 </h3>
                 <p className="text-xs text-[#6e8492]">
-                  Request #{selectedBidProject.id} • {selectedBidProject.companyName}
+                  Request {selectedBidProject.id} • {selectedBidProject.companyName}
                 </p>
               </div>
             </div>

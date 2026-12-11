@@ -26,7 +26,7 @@ export interface MyBidRecord {
 // Exact submitted bids from client reference HTML (Maximal_Homepage_Lighter_Done_Readonly_Profile.html)
 export const SEED_MY_BIDS: MyBidRecord[] = [
   {
-    id: "RFQ-2026-1042",
+    id: "2897398",
     companyName: "Atlantic Distribution Group",
     requestTitle: "Unarmed Security Services",
     city: "Newark",
@@ -36,7 +36,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-0817",
+    id: "4719204",
     companyName: "Metro Logistics Partners",
     requestTitle: "Warehouse Security Guard Coverage",
     city: "Allentown",
@@ -46,7 +46,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFQ-2026-1165",
+    id: "6384912",
     companyName: "Capital Property Management",
     requestTitle: "Lobby and Access Control Security",
     city: "Arlington",
@@ -56,7 +56,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFQ-2026-1088",
+    id: "8152047",
     companyName: "Coastal Freight Services",
     requestTitle: "Gatehouse and Yard Patrol",
     city: "Norfolk",
@@ -66,7 +66,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFQ-2026-1210",
+    id: "3946185",
     companyName: "Piedmont Commerce Group",
     requestTitle: "Commercial Building Security",
     city: "Charlotte",
@@ -76,7 +76,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFQ-2026-1148",
+    id: "5620839",
     companyName: "Bay State Office Partners",
     requestTitle: "Reception and Visitor Screening",
     city: "Boston",
@@ -86,7 +86,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-1033",
+    id: "7491326",
     companyName: "Sunrise Cold Storage",
     requestTitle: "Refrigerated Warehouse Guard Services",
     city: "Miami",
@@ -96,7 +96,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-1184",
+    id: "9183745",
     companyName: "Peachtree Business Centers",
     requestTitle: "Multi-Site Security Officer Services",
     city: "Atlanta",
@@ -106,7 +106,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-0924",
+    id: "1847293",
     companyName: "Hudson Industrial Holdings",
     requestTitle: "24/7 Facility Protection Services",
     city: "Jersey City",
@@ -116,7 +116,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Closed",
   },
   {
-    id: "RFP-2026-0761",
+    id: "3579142",
     companyName: "Empire Retail Properties",
     requestTitle: "Shopping Center Security Patrol",
     city: "Brooklyn",
@@ -126,7 +126,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Closed",
   },
   {
-    id: "RFP-2026-0991",
+    id: "5284619",
     companyName: "Lone Star Warehousing",
     requestTitle: "Distribution Center Security",
     city: "Dallas",
@@ -136,7 +136,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Closed",
   },
   {
-    id: "RFQ-2026-0862",
+    id: "6937481",
     companyName: "Delaware Valley Transport",
     requestTitle: "Truck Terminal Gate Security",
     city: "Philadelphia",
@@ -146,7 +146,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Closed",
   },
   {
-    id: "RFQ-2026-1250",
+    id: "8462930",
     companyName: "Tri-State Logistics Partners",
     requestTitle: "Cargo Escort & Depot Access Watch",
     city: "Newark",
@@ -156,7 +156,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-1290",
+    id: "2749518",
     companyName: "Keystone Commercial Properties",
     requestTitle: "Office Park After-Hours Rover",
     city: "Pittsburgh",
@@ -166,7 +166,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFQ-2026-1310",
+    id: "4193857",
     companyName: "Silicon Valley Tech Campus",
     requestTitle: "Biometric Lab Screening & Reception",
     city: "San Jose",
@@ -176,7 +176,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-1340",
+    id: "7824603",
     companyName: "Lone Star Logistics Center",
     requestTitle: "Freight Gate Verification & Patrol",
     city: "Houston",
@@ -186,7 +186,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFQ-2026-1375",
+    id: "9351824",
     companyName: "Empire State Commerce Tower",
     requestTitle: "Executive Lobby Security Staffing",
     city: "New York",
@@ -196,7 +196,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-1390",
+    id: "1593748",
     companyName: "Chesapeake Marine Terminal",
     requestTitle: "TWIC Bonded Freight Guard Staff",
     city: "Norfolk",
@@ -206,7 +206,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFQ-2026-1410",
+    id: "3184926",
     companyName: "Allegheny Medical Center",
     requestTitle: "Emergency Wing Access Monitoring",
     city: "Allentown",
@@ -216,7 +216,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     status: "Open",
   },
   {
-    id: "RFP-2026-1435",
+    id: "6472819",
     companyName: "Austin Innovation Yards",
     requestTitle: "Perimeter Drone & CCTV Surveillance",
     city: "Austin",

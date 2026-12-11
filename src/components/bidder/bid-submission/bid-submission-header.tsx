@@ -15,7 +15,7 @@ export function BidSubmissionHeader({
   isEditing,
   onToggleEdit,
   returnHref = "/bidder/search-requests",
-  requestId = "10001",
+  requestId = "2897398",
 }: BidSubmissionHeaderProps) {
   return (
     <div className="space-y-4">
@@ -63,7 +63,7 @@ export function BidSubmissionHeader({
               Bid Submission
             </h1>
             <span className="text-xs font-bold text-[#18689c] bg-[#e1f0f8] border border-[#b9dbee] px-2.5 py-0.5 rounded-full">
-              Requisition #{requestId}
+              Requisition {requestId}
             </span>
           </div>
           <p className="text-xs sm:text-sm text-[#5d7c8e] mt-0.5">

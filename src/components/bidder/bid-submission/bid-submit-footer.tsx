@@ -11,7 +11,7 @@ interface BidSubmitFooterProps {
 
 export function BidSubmitFooter({
   onCancelHref = "/bidder/search-requests",
-  requestId = "10001",
+  requestId = "2897398",
 }: BidSubmitFooterProps) {
   const router = useRouter();
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -90,7 +90,7 @@ export function BidSubmitFooter({
                 <h3 className="text-lg font-bold text-[#1a4463]">
                   Submit Bid Confirmation
                 </h3>
-                <p className="text-xs text-[#6e8492]">Requisition #{requestId}</p>
+                <p className="text-xs text-[#6e8492]">Requisition {requestId}</p>
               </div>
             </div>
 
@@ -99,7 +99,7 @@ export function BidSubmitFooter({
                 <CheckCircle2 className="w-6 h-6 flex-none mt-0.5" />
                 <div className="text-xs sm:text-sm leading-relaxed">
                   <strong className="block font-bold">Bid Successfully Submitted!</strong>
-                  Your proposal and attached documentation have been registered for Requisition #{requestId}. Redirecting...
+                  Your proposal and attached documentation have been registered for Requisition {requestId}. Redirecting...
                 </div>
               </div>
             ) : (

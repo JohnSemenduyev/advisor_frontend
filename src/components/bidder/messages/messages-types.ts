@@ -19,12 +19,12 @@ export interface Conversation {
 
 export const INITIAL_CONVERSATIONS: Conversation[] = [
   {
-    id: "conv-10001",
+    id: "conv-2897398",
     name: "John Semerdujyev",
     title: "CFO",
     companyName: "Business Adviser",
     serviceRequest: "Warehouse Security",
-    serviceRequestId: "10001",
+    serviceRequestId: "2897398",
     hasNewMessages: true,
     messages: [
       {
@@ -44,12 +44,12 @@ export const INITIAL_CONVERSATIONS: Conversation[] = [
     ],
   },
   {
-    id: "conv-10002",
+    id: "conv-4719204",
     name: "Sarah Jenkins",
     title: "Procurement Lead",
     companyName: "Pinnacle Security Solutions",
     serviceRequest: "Access Control & Gate Automation",
-    serviceRequestId: "10002",
+    serviceRequestId: "4719204",
     hasNewMessages: false,
     messages: [
       {
@@ -69,12 +69,12 @@ export const INITIAL_CONVERSATIONS: Conversation[] = [
     ],
   },
   {
-    id: "conv-10003",
+    id: "conv-6384912",
     name: "David Vance",
     title: "Facility Director",
     companyName: "Apex Metro Infrastructure",
     serviceRequest: "Commercial Facility Patrol 24/7",
-    serviceRequestId: "10003",
+    serviceRequestId: "6384912",
     hasNewMessages: false,
     messages: [
       {
@@ -94,12 +94,12 @@ export const INITIAL_CONVERSATIONS: Conversation[] = [
     ],
   },
   {
-    id: "conv-10004",
+    id: "conv-8152047",
     name: "Elena Rostova",
     title: "Security Architect",
     companyName: "Vanguard Defense & Surveillance",
     serviceRequest: "Perimeter CCTV System Overhaul",
-    serviceRequestId: "10004",
+    serviceRequestId: "8152047",
     hasNewMessages: true,
     messages: [
       {

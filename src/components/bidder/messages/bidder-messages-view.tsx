@@ -8,7 +8,7 @@ import { INITIAL_CONVERSATIONS, Conversation, ChatMessage } from "./messages-typ
 
 export function BidderMessagesView() {
   const [conversations, setConversations] = useState<Conversation[]>(INITIAL_CONVERSATIONS);
-  const [selectedId, setSelectedId] = useState<string | null>("conv-10001");
+  const [selectedId, setSelectedId] = useState<string | null>("conv-2897398");
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   const selectedConversation = conversations.find((c) => c.id === selectedId) || null;
