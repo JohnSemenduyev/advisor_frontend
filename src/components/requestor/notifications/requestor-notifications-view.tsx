@@ -351,9 +351,9 @@ export function RequestorNotificationsView() {
                           {item.requestId && (
                             <Link
                               href={`/requestor/requests/${item.requestId}`}
-                              className="ba-id-link hover:underline ml-1"
+                              className="ba-id-link underline ml-1"
                             >
-                              {item.requestTitle || `Request ${item.requestId}`}
+                              {item.requestId}
                             </Link>
                           )}
                         </div>

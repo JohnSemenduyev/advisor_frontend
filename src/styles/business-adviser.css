@@ -782,6 +782,12 @@
   color: #34414a !important;
 }
 
+.maximal-tablewrap tbody td a.ba-id-link,
+.maximal-tablewrap tbody td button.ba-id-link {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
 .maximal-tablewrap tbody td a:where(:not(.maximal-btn-action-icon):not(.rounded-full)):hover,
 .maximal-tablewrap tbody td .link:hover,
 .maximal-tablewrap tbody td a.ba-id-link:hover,
