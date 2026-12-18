@@ -30,7 +30,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Atlantic Distribution Group",
     requestTitle: "Unarmed Security Services",
     city: "Newark",
-    state: "NJ",
+    state: "New Jersey",
     bidStartDate: "2026-10-01",
     bidEndDate: "2026-10-28",
     status: "Open",
@@ -40,7 +40,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Metro Logistics Partners",
     requestTitle: "Warehouse Security Guard Coverage",
     city: "Allentown",
-    state: "PA",
+    state: "Pennsylvania",
     bidStartDate: "2026-09-18",
     bidEndDate: "2026-10-30",
     status: "Open",
@@ -50,7 +50,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Capital Property Management",
     requestTitle: "Lobby and Access Control Security",
     city: "Arlington",
-    state: "VA",
+    state: "Virginia",
     bidStartDate: "2026-10-05",
     bidEndDate: "2026-11-06",
     status: "Open",
@@ -60,7 +60,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Coastal Freight Services",
     requestTitle: "Gatehouse and Yard Patrol",
     city: "Norfolk",
-    state: "VA",
+    state: "Virginia",
     bidStartDate: "2026-10-03",
     bidEndDate: "2026-11-02",
     status: "Open",
@@ -70,7 +70,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Piedmont Commerce Group",
     requestTitle: "Commercial Building Security",
     city: "Charlotte",
-    state: "NC",
+    state: "North Carolina",
     bidStartDate: "2026-10-12",
     bidEndDate: "2026-11-12",
     status: "Open",
@@ -80,7 +80,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Bay State Office Partners",
     requestTitle: "Reception and Visitor Screening",
     city: "Boston",
-    state: "MA",
+    state: "Massachusetts",
     bidStartDate: "2026-10-07",
     bidEndDate: "2026-11-04",
     status: "Open",
@@ -90,7 +90,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Sunrise Cold Storage",
     requestTitle: "Refrigerated Warehouse Guard Services",
     city: "Miami",
-    state: "FL",
+    state: "Florida",
     bidStartDate: "2026-10-01",
     bidEndDate: "2026-10-31",
     status: "Open",
@@ -100,7 +100,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Peachtree Business Centers",
     requestTitle: "Multi-Site Security Officer Services",
     city: "Atlanta",
-    state: "GA",
+    state: "Georgia",
     bidStartDate: "2026-10-09",
     bidEndDate: "2026-11-16",
     status: "Open",
@@ -110,7 +110,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Hudson Industrial Holdings",
     requestTitle: "24/7 Facility Protection Services",
     city: "Jersey City",
-    state: "NJ",
+    state: "New Jersey",
     bidStartDate: "2026-09-11",
     bidEndDate: "2026-10-12",
     status: "Closed",
@@ -120,7 +120,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Empire Retail Properties",
     requestTitle: "Shopping Center Security Patrol",
     city: "Brooklyn",
-    state: "NY",
+    state: "New York",
     bidStartDate: "2026-08-20",
     bidEndDate: "2026-09-30",
     status: "Closed",
@@ -130,7 +130,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Lone Star Warehousing",
     requestTitle: "Distribution Center Security",
     city: "Dallas",
-    state: "TX",
+    state: "Texas",
     bidStartDate: "2026-09-24",
     bidEndDate: "2026-10-17",
     status: "Closed",
@@ -140,7 +140,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Delaware Valley Transport",
     requestTitle: "Truck Terminal Gate Security",
     city: "Philadelphia",
-    state: "PA",
+    state: "Pennsylvania",
     bidStartDate: "2026-09-03",
     bidEndDate: "2026-10-03",
     status: "Closed",
@@ -150,7 +150,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Tri-State Logistics Partners",
     requestTitle: "Cargo Escort & Depot Access Watch",
     city: "Newark",
-    state: "NJ",
+    state: "New Jersey",
     bidStartDate: "2026-10-15",
     bidEndDate: "2026-11-20",
     status: "Open",
@@ -160,7 +160,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Keystone Commercial Properties",
     requestTitle: "Office Park After-Hours Rover",
     city: "Pittsburgh",
-    state: "PA",
+    state: "Pennsylvania",
     bidStartDate: "2026-10-18",
     bidEndDate: "2026-11-25",
     status: "Open",
@@ -170,7 +170,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Silicon Valley Tech Campus",
     requestTitle: "Biometric Lab Screening & Reception",
     city: "San Jose",
-    state: "CA",
+    state: "California",
     bidStartDate: "2026-10-20",
     bidEndDate: "2026-11-30",
     status: "Open",
@@ -180,7 +180,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Lone Star Logistics Center",
     requestTitle: "Freight Gate Verification & Patrol",
     city: "Houston",
-    state: "TX",
+    state: "Texas",
     bidStartDate: "2026-10-22",
     bidEndDate: "2026-12-05",
     status: "Open",
@@ -190,7 +190,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Empire State Commerce Tower",
     requestTitle: "Executive Lobby Security Staffing",
     city: "New York",
-    state: "NY",
+    state: "New York",
     bidStartDate: "2026-10-25",
     bidEndDate: "2026-12-10",
     status: "Open",
@@ -200,7 +200,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Chesapeake Marine Terminal",
     requestTitle: "TWIC Bonded Freight Guard Staff",
     city: "Norfolk",
-    state: "VA",
+    state: "Virginia",
     bidStartDate: "2026-10-28",
     bidEndDate: "2026-12-15",
     status: "Open",
@@ -210,7 +210,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Allegheny Medical Center",
     requestTitle: "Emergency Wing Access Monitoring",
     city: "Allentown",
-    state: "PA",
+    state: "Pennsylvania",
     bidStartDate: "2026-11-01",
     bidEndDate: "2026-12-20",
     status: "Open",
@@ -220,7 +220,7 @@ export const SEED_MY_BIDS: MyBidRecord[] = [
     companyName: "Austin Innovation Yards",
     requestTitle: "Perimeter Drone & CCTV Surveillance",
     city: "Austin",
-    state: "TX",
+    state: "Texas",
     bidStartDate: "2026-11-05",
     bidEndDate: "2026-12-28",
     status: "Open",
@@ -352,9 +352,9 @@ export function MyBidsTable() {
             <colgroup>
               <col style={{ width: "10%" }} />
               <col style={{ width: "16.5%" }} />
-              <col style={{ width: "24%" }} />
-              <col style={{ width: "7%" }} />
-              <col style={{ width: "8%" }} />
+              <col style={{ width: "21%" }} />
+              <col style={{ width: "8.5%" }} />
+              <col style={{ width: "9.5%" }} />
               <col style={{ width: "9.5%" }} />
               <col style={{ width: "9.5%" }} />
               <col style={{ width: "8.5%" }} />
@@ -577,16 +577,15 @@ export function MyBidsTable() {
             <tbody>
               {currentRecords.map((item) => (
                 <tr key={item.id} className="hover:bg-[#e7eef2] transition-colors">
-                  {/* Request ID (Underlined clickable link matching client screenshot) */}
+                  {/* Request ID (Navigates to View Request page, same as Search Requests) */}
                   <td className="whitespace-nowrap">
-                    <button
-                      type="button"
-                      onClick={() => openViewModal(item)}
+                    <Link
+                      href={`/bidder/view-request/${encodeURIComponent(item.id)}`}
                       className="ba-id-link underline cursor-pointer text-left whitespace-nowrap"
-                      title={`View bid details for ${item.id}`}
+                      title={`View request ${item.id}`}
                     >
                       {item.id}
-                    </button>
+                    </Link>
                   </td>
 
                   {/* Company Name */}
@@ -605,7 +604,7 @@ export function MyBidsTable() {
                   </td>
 
                   {/* State */}
-                  <td className="text-center font-medium text-[#2d3a43]">
+                  <td className="truncate text-[#2d3a43]">
                     {item.state}
                   </td>
 

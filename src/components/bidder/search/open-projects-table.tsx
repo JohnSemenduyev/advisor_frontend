@@ -561,30 +561,6 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                   </div>
                 </th>
 
-                {/* State */}
-                <th className="w-[125px]">
-                  <div className="th-title">
-                    <span>State</span>
-                    <button
-                      type="button"
-                      onClick={() => handleSort("state")}
-                      className="sort"
-                      title="Sort State"
-                    >
-                      {sortKey === "state" ? (sortAsc ? "↑" : "↓") : "↕"}
-                    </button>
-                  </div>
-                  <div className="filter-wrap">
-                    <input
-                      type="text"
-                      placeholder="Search"
-                      aria-label="Filter by State"
-                      value={filters.state}
-                      onChange={(e) => handleFilterChange("state", e.target.value)}
-                    />
-                  </div>
-                </th>
-
                 {/* City */}
                 <th className="w-[125px]">
                   <div className="th-title">
@@ -605,6 +581,30 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                       aria-label="Filter by City"
                       value={filters.city}
                       onChange={(e) => handleFilterChange("city", e.target.value)}
+                    />
+                  </div>
+                </th>
+
+                {/* State */}
+                <th className="w-[125px]">
+                  <div className="th-title">
+                    <span>State</span>
+                    <button
+                      type="button"
+                      onClick={() => handleSort("state")}
+                      className="sort"
+                      title="Sort State"
+                    >
+                      {sortKey === "state" ? (sortAsc ? "↑" : "↓") : "↕"}
+                    </button>
+                  </div>
+                  <div className="filter-wrap">
+                    <input
+                      type="text"
+                      placeholder="Search"
+                      aria-label="Filter by State"
+                      value={filters.state}
+                      onChange={(e) => handleFilterChange("state", e.target.value)}
                     />
                   </div>
                 </th>
@@ -689,11 +689,11 @@ export function OpenProjectsTable({ onBackToFilter, initialFilters }: OpenProjec
                   {/* Request Title */}
                   <td>{item.requestTitle}</td>
 
-                  {/* State */}
-                  <td>{item.state}</td>
-
                   {/* City */}
                   <td>{item.city}</td>
+
+                  {/* State */}
+                  <td>{item.state}</td>
 
                   {/* Bid Start Date */}
                   <td>{item.bidStartDate}</td>
