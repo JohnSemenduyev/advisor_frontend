@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, FileText, Check } from "lucide-react";
 import { BidderTopbar } from "../navigation/bidder-topbar";
 import { SEED_PROJECTS } from "../search/open-projects-table";
@@ -19,6 +19,9 @@ interface BidSubmissionViewProps {
 
 export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isFromMyBids = searchParams.get("from") === "my-bids";
+  const backHref = isFromMyBids ? "/bidder/my-bids" : "/bidder/search-requests";
   const decodedId = decodeURIComponent(requestId);
 
   const matchedProject = SEED_PROJECTS.find((p) => p.id === decodedId);
@@ -99,16 +102,20 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#e1e4e5] via-[#f2f3f2] to-[#d8dcde] flex flex-col font-sans">
-      <BidderTopbar userName="Mike A." avatarLetter="M" />
+      <BidderTopbar
+        userName="Mike A."
+        avatarLetter="M"
+        activeTab={isFromMyBids ? "My Bids" : "Search Requests"}
+      />
 
       <main className="w-full px-4 pt-3 pb-6 flex-1">
         <div className="ba-project-detail-shell ba-project-detail-shell--equal">
           {/* Top Strip matching Maximal_Homepage_White_Proposal_Title (2).html */}
           <div className="ba-project-back-strip">
             <Link
-              href="/bidder/search-requests"
-              title="Back to all available projects"
-              aria-label="Back to all available projects"
+              href={backHref}
+              title={isFromMyBids ? "Back to My Bids" : "Back to all available projects"}
+              aria-label={isFromMyBids ? "Back to My Bids" : "Back to all available projects"}
               className="ba-back-icon-btn"
             >
               <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
@@ -395,7 +402,7 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
                 type="button"
                 onClick={() => {
                   setModalStep(null);
-                  router.push("/bidder/search-requests");
+                  router.push(backHref);
                 }}
                 className="ba-proposal-btn ba-proposal-btn--primary min-w-[84px]"
               >

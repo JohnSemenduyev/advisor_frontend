@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { User, ClipboardList, Building2, Phone, Mail, Briefcase } from "lucide-react";
 import { BidderTopbar } from "../navigation/bidder-topbar";
 import { SEED_PROJECTS } from "../search/open-projects-table";
@@ -16,6 +17,9 @@ interface ViewRequestViewProps {
 }
 
 export function ViewRequestView({ requestId = "2897398" }: ViewRequestViewProps) {
+  const searchParams = useSearchParams();
+  const isFromMyBids = searchParams.get("from") === "my-bids";
+  const backHref = isFromMyBids ? "/bidder/my-bids" : "/bidder/search-requests";
   const [activeTab, setActiveTab] = useState<"info" | "message">("info");
 
   const project =
@@ -25,12 +29,16 @@ export function ViewRequestView({ requestId = "2897398" }: ViewRequestViewProps)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#e1e4e5] via-[#f2f3f2] to-[#d8dcde] flex flex-col font-sans">
-      <BidderTopbar userName="Mike A." avatarLetter="M" />
+      <BidderTopbar
+        userName="Mike A."
+        avatarLetter="M"
+        activeTab={isFromMyBids ? "My Bids" : "Search Requests"}
+      />
 
       <main className="w-full px-4 pt-3 pb-6 flex-1">
         <div className="ba-project-detail-shell ba-project-detail-shell--view">
           <ProjectBackStrip
-            backHref="/bidder/search-requests"
+            backHref={backHref}
             activeTab={activeTab}
             onSelectTab={setActiveTab}
           />

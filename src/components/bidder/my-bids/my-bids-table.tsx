@@ -577,10 +577,10 @@ export function MyBidsTable() {
             <tbody>
               {currentRecords.map((item) => (
                 <tr key={item.id} className="hover:bg-[#e7eef2] transition-colors">
-                  {/* Request ID (Navigates to View Request page, same as Search Requests) */}
+                  {/* Request ID (Navigates to View Request page, preserving My Bids origin) */}
                   <td className="whitespace-nowrap">
                     <Link
-                      href={`/bidder/view-request/${encodeURIComponent(item.id)}`}
+                      href={`/bidder/view-request/${encodeURIComponent(item.id)}?from=my-bids`}
                       className="ba-id-link underline cursor-pointer text-left whitespace-nowrap"
                       title={`View request ${item.id}`}
                     >
@@ -627,7 +627,7 @@ export function MyBidsTable() {
                   <td className="text-center !px-2 whitespace-nowrap">
                     <div className="flex items-center justify-center gap-1.5 w-full">
                       <Link
-                        href={`/bidder/submit-bid/${encodeURIComponent(item.id)}`}
+                        href={`/bidder/submit-bid/${encodeURIComponent(item.id)}?from=my-bids`}
                         className="maximal-btn-action-icon"
                         title="View bid"
                         aria-label={`View bid ${item.id}`}

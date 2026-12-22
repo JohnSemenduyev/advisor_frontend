@@ -8,11 +8,13 @@ import { ChevronDown } from "lucide-react";
 interface BidderTopbarProps {
   userName?: string;
   avatarLetter?: string;
+  activeTab?: string;
 }
 
 export function BidderTopbar({
   userName = "John Gomez",
   avatarLetter = "J",
+  activeTab,
 }: BidderTopbarProps) {
   const pathname = usePathname();
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -46,11 +48,12 @@ export function BidderTopbar({
       <div className="overflow-x-auto no-scrollbar py-1">
         <nav aria-label="Main navigation" className="maximal-tabs">
           {tabs.map((tab) => {
-            const isActive =
-              tab.name === "Homepage"
+            const isActive = activeTab
+              ? tab.name === activeTab
+              : tab.name === "Homepage"
                 ? pathname.includes("/bidder/profile") || pathname === "/bidder" || pathname === "/bidder/dashboard"
                 : tab.name === "Search Requests"
-                  ? pathname.includes("/bidder/search-requests") || pathname.includes("/bidder/projects") || pathname.includes("/bidder/submit-bid")
+                  ? pathname.includes("/bidder/search-requests") || pathname.includes("/bidder/projects") || pathname.includes("/bidder/submit-bid") || pathname.includes("/bidder/view-request")
                   : pathname.startsWith(tab.href);
 
             return (

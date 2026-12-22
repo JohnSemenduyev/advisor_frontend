@@ -7,15 +7,12 @@ import {
   FileText,
   ArrowLeft,
   MessageSquare,
-  Send,
-  X,
-  MessageCircle,
-  Building2,
-  DollarSign,
-  User,
-  MapPin,
+  Star,
 } from "lucide-react";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
+import { CustomSelect } from "../../shared/custom-select";
+import { ChatSlideDrawer } from "../../bidder/messages/chat-slide-drawer";
+import { Conversation, ChatMessage } from "../../bidder/messages/messages-types";
 import {
   getRequestData,
   RequestBidItem,
@@ -26,18 +23,27 @@ interface RequestBidsListViewProps {
   requestId: string;
 }
 
-type SortField = "company" | "officeLocation" | "contactName" | "bidPrice";
+type SortField = "company" | "officeLocation" | "rating" | "contactName" | "bidPrice";
 
 export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
   const router = useRouter();
   const requestData = useMemo(() => getRequestData(requestId), [requestId]);
 
-  // Selected bidder for right-hand chat panel (null initially, matching Screenshot 1)
+  // Selected bidder for slide-out chat drawer
   const [selectedBidderId, setSelectedBidderId] = useState<string | null>(null);
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
-  // Sorting state
+  // Sorting, filtering & pagination state
   const [sortField, setSortField] = useState<SortField | null>(null);
   const [sortAsc, setSortAsc] = useState<boolean>(true);
+  const [filters, setFilters] = useState({
+    company: "",
+    officeLocation: "",
+    contactName: "",
+    bidPrice: "",
+  });
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   // Chat state per bidder: Map of bidderId -> RequestBidMessage[]
   const [bidderConversations, setBidderConversations] = useState<
@@ -74,6 +80,12 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
     }
   }, [bidderConversations, selectedBidderId]);
 
+  // Handle column filtering
+  const handleFilterChange = (field: keyof typeof filters, value: string) => {
+    setFilters((prev) => ({ ...prev, [field]: value }));
+    setCurrentPage(1);
+  };
+
   // Handle column sorting
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -82,15 +94,58 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
       setSortField(field);
       setSortAsc(true);
     }
+    setCurrentPage(1);
   };
 
+  const filteredBids = useMemo(() => {
+    return requestData.bids.filter((bid) => {
+      if (
+        filters.company &&
+        !bid.company.toLowerCase().includes(filters.company.trim().toLowerCase())
+      ) {
+        return false;
+      }
+      if (
+        filters.officeLocation &&
+        !bid.officeLocation
+          .toLowerCase()
+          .includes(filters.officeLocation.trim().toLowerCase())
+      ) {
+        return false;
+      }
+      if (
+        filters.contactName &&
+        !bid.contactName
+          .toLowerCase()
+          .includes(filters.contactName.trim().toLowerCase())
+      ) {
+        return false;
+      }
+      if (
+        filters.bidPrice &&
+        !bid.bidPriceFormatted
+          .toLowerCase()
+          .includes(filters.bidPrice.trim().toLowerCase())
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [requestData.bids, filters]);
+
   const sortedBids = useMemo(() => {
-    const list = [...requestData.bids];
+    const list = [...filteredBids];
     if (!sortField) return list;
 
     return list.sort((a, b) => {
-      let valA: string | number = a[sortField];
-      let valB: string | number = b[sortField];
+      if (sortField === "rating") {
+        const rA = a.rating ?? 4;
+        const rB = b.rating ?? 4;
+        return sortAsc ? rA - rB : rB - rA;
+      }
+
+      const valA: string | number = a[sortField];
+      const valB: string | number = b[sortField];
 
       if (typeof valA === "string") {
         const cmp = valA.localeCompare(valB as string);
@@ -99,30 +154,62 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
         return sortAsc ? (valA as number) - (valB as number) : (valB as number) - (valA as number);
       }
     });
-  }, [requestData.bids, sortField, sortAsc]);
+  }, [filteredBids, sortField, sortAsc]);
+
+  const totalPages = Math.max(1, Math.ceil(sortedBids.length / pageSize));
+  const currentRecords = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return sortedBids.slice(start, start + pageSize);
+  }, [sortedBids, currentPage, pageSize]);
 
   const selectedBidder = useMemo(() => {
     if (!selectedBidderId) return null;
     return requestData.bids.find((b) => b.id === selectedBidderId) || null;
   }, [requestData.bids, selectedBidderId]);
 
-  const currentMessages = useMemo(() => {
-    if (!selectedBidderId) return [];
-    return bidderConversations[selectedBidderId] || [];
-  }, [bidderConversations, selectedBidderId]);
+  const activeConversation: Conversation | null = useMemo(() => {
+    if (!selectedBidder) return null;
+    const msgs = bidderConversations[selectedBidder.id] || [];
+    const mappedMsgs: ChatMessage[] = msgs.map((m) => ({
+      id: m.id,
+      sender: m.sender,
+      isMe: !m.isBidder,
+      timestamp: m.timestamp,
+      text: [m.greeting, m.body, m.signOff].filter(Boolean).join("\n\n"),
+    }));
+    return {
+      id: selectedBidder.id,
+      name: selectedBidder.contactName,
+      title: "Bidder Representative",
+      companyName: selectedBidder.company,
+      serviceRequest: requestData.requestTitle,
+      serviceRequestId: requestData.requestId,
+      hasNewMessages: false,
+      messages: mappedMsgs,
+    };
+  }, [selectedBidder, bidderConversations, requestData]);
 
-  // Send message
-  const handleSendMessage = () => {
-    if (!chatInput.trim()) return;
+  const handleOpenChat = (bidId: string) => {
+    setSelectedBidderId(bidId);
+    setIsChatOpen(true);
+  };
 
-    // If no bidder is selected, select the first bidder automatically
-    const targetBidderId = selectedBidderId || requestData.bids[0]?.id;
-    if (!targetBidderId) return;
+  const handlePrevChat = () => {
+    if (!sortedBids.length) return;
+    const idx = sortedBids.findIndex((b) => b.id === selectedBidderId);
+    const prevIdx = (idx - 1 + sortedBids.length) % sortedBids.length;
+    setSelectedBidderId(sortedBids[prevIdx].id);
+  };
 
-    if (!selectedBidderId) {
-      setSelectedBidderId(targetBidderId);
-    }
+  const handleNextChat = () => {
+    if (!sortedBids.length) return;
+    const idx = sortedBids.findIndex((b) => b.id === selectedBidderId);
+    const nextIdx = (idx + 1) % sortedBids.length;
+    setSelectedBidderId(sortedBids[nextIdx].id);
+  };
 
+  const handleSendMessage = (conversationId: string, text: string) => {
+    const bidder = requestData.bids.find((b) => b.id === conversationId);
     const now = new Date();
     const timeStr = now.toLocaleTimeString([], {
       hour: "2-digit",
@@ -133,30 +220,20 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
       id: `msg-${Date.now()}`,
       sender: "John",
       isBidder: false,
-      greeting: `Hello ${selectedBidder?.contactName.split(" ")[0] || "Vendor"},`,
-      body: chatInput.trim(),
+      greeting: `Hello ${bidder?.contactName.split(" ")[0] || "Vendor"},`,
+      body: text,
       signOff: "Best regards,\nJohn Semenduyev",
       timestamp: timeStr,
     };
 
     setBidderConversations((prev) => ({
       ...prev,
-      [targetBidderId]: [...(prev[targetBidderId] || []), newMsg],
+      [conversationId]: [...(prev[conversationId] || []), newMsg],
     }));
-
-    setChatInput("");
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
-    }
   };
 
   const handleCloseChat = () => {
-    setSelectedBidderId(null);
-    setChatInput("");
+    setIsChatOpen(false);
   };
 
   return (
@@ -167,320 +244,383 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
       {/* Main Brushed Silver Shell Canvas */}
       <main className="flex-1 px-3 sm:px-4 py-4 w-full">
         <div className="maximal-shell p-3 sm:p-5 w-full space-y-4 sm:space-y-5">
-          {/* Breadcrumb / Back to Active Requests */}
-          <div className="flex items-center justify-between gap-4">
+          {/* Top Strip matching Bidder Proposal header */}
+          <div className="ba-project-back-strip">
             <Link
               href="/requestor/requests"
-              className="maximal-btn-secondary inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold cursor-pointer text-[#294254] hover:text-[#112d40]"
+              title="Back to Active Requests"
+              aria-label="Back to Active Requests"
+              className="ba-back-icon-btn"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Active Requests</span>
+              <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
             </Link>
 
-            <span className="text-xs font-mono font-bold text-[#185a86] bg-[#eaf4fb] border border-[#c3ddf0] px-3 py-1 rounded-full shadow-2xs">
-              Request {requestData.requestId}
-            </span>
-          </div>
-
-          {/* Page Title & Subtitle Header matching Screenshot 1 */}
-          <div className="flex items-center gap-3.5 pb-1">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#e4f2f8] to-[#c7e0ed] border border-[#b4d2e3] flex items-center justify-center text-[#185a86] flex-none shadow-xs">
-              <FileText className="w-6 h-6 stroke-[2]" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1a4463] tracking-tight">
-                {requestData.requestTitle}
-              </h1>
-              <p className="text-xs sm:text-sm text-[#5d7c8e] mt-0.5">
-                View bids submitted by security companies for your request.
-              </p>
+            <div className="ba-proposal-title-pill" role="heading" aria-level={1}>
+              <FileText className="w-3.5 h-3.5 flex-none" strokeWidth={1.8} />
+              <span className="whitespace-nowrap flex-none">
+                Request ID {requestData.requestId}
+              </span>
+              <span className="ba-proposal-title-divider" aria-hidden="true" />
+              <span className="truncate">{requestData.requestTitle}</span>
             </div>
           </div>
 
-          {/* Main 2-Column Split: Left Table (col-span-8) & Right Chat Panel (col-span-4) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-start">
-            {/* LEFT SIDE: Submitted Bids Table matching exact Maximal theme */}
-            <div className={selectedBidderId ? "lg:col-span-7 xl:col-span-8 space-y-4" : "lg:col-span-12 xl:col-span-12 space-y-4"}>
-              <section className="profile-panel !p-0 overflow-hidden">
-                <div className="request-table-wrap">
+          {/* Submitted Bids Table (Full Width) */}
+          <div className="space-y-4">
+            <section className="profile-panel !p-0 overflow-hidden shadow-md">
+                <div className="maximal-tablewrap border-0 rounded-xl overflow-hidden">
                   <div className="overflow-x-auto">
-                    <table className="request-table min-w-[700px]">
-                      <thead>
+                    <table className="w-full text-left border-collapse min-w-[760px]">
+                      <thead className="maximal-thead">
                         <tr className="select-none">
-                          {/* Company Header */}
-                          <th
-                            aria-sort={
-                              sortField === "company"
-                                ? sortAsc
-                                  ? "ascending"
-                                  : "descending"
-                                : "none"
-                            }
-                            onClick={() => handleSort("company")}
-                            title="Sort by Company"
-                          >
-                            Company
+                          {/* Company */}
+                          <th>
+                            <div className="th-title">
+                              <span>Company</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("company")}
+                                className="sort"
+                                title="Sort by Company"
+                              >
+                                {sortField === "company" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="filter-wrap">
+                              <input
+                                type="text"
+                                placeholder="Search"
+                                aria-label="Filter by Company"
+                                value={filters.company}
+                                onChange={(e) => handleFilterChange("company", e.target.value)}
+                              />
+                            </div>
                           </th>
 
-                          {/* Office Location Header */}
-                          <th
-                            aria-sort={
-                              sortField === "officeLocation"
-                                ? sortAsc
-                                  ? "ascending"
-                                  : "descending"
-                                : "none"
-                            }
-                            onClick={() => handleSort("officeLocation")}
-                            title="Sort by Office Location"
-                          >
-                            Office Location
+                          {/* Office Location */}
+                          <th>
+                            <div className="th-title">
+                              <span>Office Location</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("officeLocation")}
+                                className="sort"
+                                title="Sort by Office Location"
+                              >
+                                {sortField === "officeLocation" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="filter-wrap">
+                              <input
+                                type="text"
+                                placeholder="Search"
+                                aria-label="Filter by Office Location"
+                                value={filters.officeLocation}
+                                onChange={(e) => handleFilterChange("officeLocation", e.target.value)}
+                              />
+                            </div>
                           </th>
 
-                          {/* Contact Name Header */}
-                          <th
-                            aria-sort={
-                              sortField === "contactName"
-                                ? sortAsc
-                                  ? "ascending"
-                                  : "descending"
-                                : "none"
-                            }
-                            onClick={() => handleSort("contactName")}
-                            title="Sort by Contact Name"
-                          >
-                            Contact Name
+                          {/* Rating */}
+                          <th className="w-[125px] text-center">
+                            <div className="th-title justify-center">
+                              <span>Rating</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("rating")}
+                                className="sort"
+                                title="Sort by Rating"
+                              >
+                                {sortField === "rating" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="h-[25.27px]" />
                           </th>
 
-                          {/* Bid Price Header */}
-                          <th
-                            aria-sort={
-                              sortField === "bidPrice"
-                                ? sortAsc
-                                  ? "ascending"
-                                  : "descending"
-                                : "none"
-                            }
-                            onClick={() => handleSort("bidPrice")}
-                            title="Sort by Bid Price"
-                          >
-                            Bid Price
+                          {/* Contact Name */}
+                          <th>
+                            <div className="th-title">
+                              <span>Contact Name</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("contactName")}
+                                className="sort"
+                                title="Sort by Contact Name"
+                              >
+                                {sortField === "contactName" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="filter-wrap">
+                              <input
+                                type="text"
+                                placeholder="Search"
+                                aria-label="Filter by Contact Name"
+                                value={filters.contactName}
+                                onChange={(e) => handleFilterChange("contactName", e.target.value)}
+                              />
+                            </div>
                           </th>
 
-                          {/* View Bid Header */}
-                          <th>View Bid</th>
+                          {/* Bid Price */}
+                          <th className="w-[140px]">
+                            <div className="th-title">
+                              <span>Bid Price</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("bidPrice")}
+                                className="sort"
+                                title="Sort by Bid Price"
+                              >
+                                {sortField === "bidPrice" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="filter-wrap">
+                              <input
+                                type="text"
+                                placeholder="Search"
+                                aria-label="Filter by Bid Price"
+                                value={filters.bidPrice}
+                                onChange={(e) => handleFilterChange("bidPrice", e.target.value)}
+                              />
+                            </div>
+                          </th>
 
-                          {/* Message Bidder Header */}
-                          <th>Message Bidder</th>
+                          {/* View Bid */}
+                          <th className="w-[100px] text-center">
+                            <div className="th-title justify-center">
+                              <span>View Bid</span>
+                            </div>
+                            <div className="h-[25.27px]" />
+                          </th>
+
+                          {/* Message Bidder */}
+                          <th className="actions-header w-[130px] text-center">
+                            <div className="th-title justify-center">
+                              <span>Message Bidder</span>
+                            </div>
+                            <div className="h-[25.27px]" />
+                          </th>
                         </tr>
                       </thead>
 
                       <tbody>
-                        {sortedBids.map((bid) => {
-                          const isSelected = selectedBidderId === bid.id;
-                          return (
-                            <tr
-                              key={bid.id}
-                              className={isSelected ? "is-selected" : undefined}
-                            >
-                              {/* Company Name */}
-                              <td>
-                                <span className="ba-cell-bold">
-                                  {bid.company}
-                                </span>
-                              </td>
+                        {currentRecords.length > 0 ? (
+                          currentRecords.map((bid) => {
+                            const isSelected = selectedBidderId === bid.id;
+                            return (
+                              <tr
+                                key={bid.id}
+                                className={
+                                  isSelected
+                                    ? "bg-[#e1f0fa] transition-colors"
+                                    : "hover:bg-[#ebf3f7] transition-colors"
+                                }
+                              >
+                                {/* Company Name */}
+                                <td>
+                                  <span className="ba-cell-bold">
+                                    {bid.company}
+                                  </span>
+                                </td>
 
-                              {/* Office Location */}
-                              <td>{bid.officeLocation}</td>
+                                {/* Office Location */}
+                                <td className="text-[#324b5c]">{bid.officeLocation}</td>
 
-                              {/* Contact Name */}
-                              <td>{bid.contactName}</td>
+                                {/* Rating (Average customer rating stars) */}
+                                <td className="text-center">
+                                  <div
+                                    className="flex items-center justify-center gap-0.5"
+                                    title={`${bid.rating ?? 4} / 5 average customer rating`}
+                                  >
+                                    {Array.from({ length: 5 }).map((_, idx) => (
+                                      <Star
+                                        key={idx}
+                                        className={`w-3.5 h-3.5 ${
+                                          idx < (bid.rating ?? 4)
+                                            ? "fill-[#f59e0b] text-[#f59e0b]"
+                                            : "text-[#d1d5db]"
+                                        }`}
+                                      />
+                                    ))}
+                                  </div>
+                                </td>
 
-                              {/* Bid Price */}
-                              <td>
-                                <span className="font-semibold text-[#166534]">
-                                  {bid.bidPriceFormatted}
-                                </span>
-                              </td>
+                                {/* Contact Name */}
+                                <td className="text-[#324b5c]">{bid.contactName}</td>
 
-                              {/* View Bid Action (Document Icon) -> Goes to Screenshot 2 */}
-                              <td>
-                                <Link
-                                  href={`/requestor/requests/${requestId}?bidId=${bid.id}`}
-                                  scroll={true}
-                                  className="request-view"
-                                  title={`View Bid Details for ${bid.company}`}
-                                  aria-label={`View Bid Details for ${bid.company}`}
-                                >
-                                  <FileText />
-                                </Link>
-                              </td>
+                                {/* Bid Price */}
+                                <td>
+                                  <span className="font-semibold text-[#166534]">
+                                    {bid.bidPriceFormatted}
+                                  </span>
+                                </td>
 
-                              {/* Message Bidder Action (Chat Icon) -> Selects bidder in right chat */}
-                              <td>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setSelectedBidderId(isSelected ? null : bid.id);
-                                  }}
-                                  className={`request-view ${
-                                    isSelected ? "is-active" : ""
-                                  }`}
-                                  title={
-                                    isSelected
-                                      ? `Deselect ${bid.company}`
-                                      : `Message ${bid.company}`
-                                  }
-                                  aria-label={`Message ${bid.company}`}
-                                >
-                                  <MessageSquare />
-                                </button>
-                              </td>
-                            </tr>
-                          );
-                        })}
+                                {/* View Bid Action */}
+                                <td className="text-center">
+                                  <div className="flex items-center justify-center">
+                                    <Link
+                                      href={`/requestor/requests/${requestId}?bidId=${bid.id}`}
+                                      scroll={true}
+                                      className="maximal-btn-action-icon"
+                                      title={`View Bid Details for ${bid.company}`}
+                                      aria-label={`View Bid Details for ${bid.company}`}
+                                    >
+                                      <FileText className="w-3.5 h-3.5" />
+                                    </Link>
+                                  </div>
+                                </td>
+
+                                {/* Message Bidder Action */}
+                                <td className="text-center">
+                                  <div className="flex items-center justify-center">
+                                    <button
+                                      type="button"
+                                      onClick={() => handleOpenChat(bid.id)}
+                                      className={`maximal-btn-action-icon ${
+                                        isChatOpen && isSelected
+                                          ? "bg-[#d8ecf7] border-[#7fb0ca] text-[#0f4e74]"
+                                          : ""
+                                      }`}
+                                      title={`Message ${bid.company}`}
+                                      aria-label={`Message ${bid.company}`}
+                                    >
+                                      <MessageSquare className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })
+                        ) : (
+                          <tr>
+                            <td colSpan={7} className="py-10 text-center text-xs text-[#6e8594]">
+                              No matching bids found.
+                            </td>
+                          </tr>
+                        )}
                       </tbody>
                     </table>
+                  </div>
+
+                  {/* Maximal Segmented Pagination Footer */}
+                  <div className="maximal-table-footer flex-none px-4 py-3.5 bg-gradient-to-r from-[#f8fafb] to-[#edf2f5] border-t border-[#d8e2e7] text-xs text-[#5f707b]">
+                    <div>
+                      Showing{" "}
+                      <span className="font-bold text-[#1f384a]">
+                        {sortedBids.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}
+                      </span>{" "}
+                      to{" "}
+                      <span className="font-bold text-[#1f384a]">
+                        {Math.min(currentPage * pageSize, sortedBids.length)}
+                      </span>{" "}
+                      of{" "}
+                      <span className="font-bold text-[#1f384a]">
+                        {sortedBids.length}
+                      </span>{" "}
+                      records
+                    </div>
+
+                    <div className="page-navigation" aria-label="Pagination">
+                      <button
+                        type="button"
+                        onClick={() => setCurrentPage(1)}
+                        disabled={currentPage === 1}
+                        className="pager-arrow"
+                        title="First Page"
+                        aria-label="First Page"
+                      >
+                        «
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                        disabled={currentPage === 1}
+                        className="pager-arrow"
+                        title="Previous Page"
+                        aria-label="Previous Page"
+                      >
+                        ‹
+                      </button>
+
+                      <span className="page-number-list">
+                        {(() => {
+                          const start = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+                          const end = Math.min(totalPages, start + 4);
+                          const pages: number[] = [];
+                          for (let i = start; i <= end; i++) {
+                            pages.push(i);
+                          }
+                          return pages.map((num) => (
+                            <button
+                              key={num}
+                              type="button"
+                              onClick={() => setCurrentPage(num)}
+                              className={`page-number ${currentPage === num ? "current" : ""}`}
+                              aria-current={currentPage === num ? "page" : undefined}
+                              aria-label={`Page ${num}`}
+                            >
+                              {num}
+                            </button>
+                          ));
+                        })()}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                        disabled={currentPage === totalPages}
+                        className="pager-arrow"
+                        title="Next Page"
+                        aria-label="Next Page"
+                      >
+                        ›
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCurrentPage(totalPages)}
+                        disabled={currentPage === totalPages}
+                        className="pager-arrow"
+                        title="Last Page"
+                        aria-label="Last Page"
+                      >
+                        »
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <CustomSelect
+                        variant="pager"
+                        placement="top"
+                        ariaLabel="Rows per page"
+                        value={String(pageSize)}
+                        onChange={(val) => {
+                          setPageSize(Number(val));
+                          setCurrentPage(1);
+                        }}
+                        options={[
+                          { value: "5", label: "5" },
+                          { value: "10", label: "10" },
+                          { value: "20", label: "20" },
+                        ]}
+                      />
+                      <span>per page</span>
+                    </div>
                   </div>
                 </div>
               </section>
             </div>
-
-            {/* RIGHT SIDE: Chat Panel matching Screenshot 1 */}
-            {selectedBidderId && (
-            <div className="lg:col-span-5 xl:col-span-4">
-              <div className="maximal-card rounded-2xl border border-[#b8c9d4] bg-white shadow-lg flex flex-col overflow-hidden text-left sticky top-20 min-h-[480px]">
-                {/* Header: "Me:" with Send and Close buttons */}
-                <div className="px-4 py-3 border-b border-[#e5eef4] bg-gradient-to-r from-[#ffffff] to-[#f6f9fb] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-extrabold text-[#1a4463]">
-                      Me:
-                    </span>
-                    {selectedBidder && (
-                      <span className="text-[11px] font-bold text-[#185a86] bg-[#e4f2f8] px-2 py-0.5 rounded-full border border-[#b4d2e3] truncate max-w-[150px]">
-                        {selectedBidder.company}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    {/* Send Button */}
-                    <button
-                      type="button"
-                      onClick={handleSendMessage}
-                      disabled={!chatInput.trim()}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-bold text-xs text-white bg-gradient-to-b from-[#2ea858] to-[#1f8b44] border border-[#1a7e3c] shadow-xs hover:brightness-110 active:translate-y-0.5 cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-                      title="Send message"
-                    >
-                      <Send className="w-3.5 h-3.5 stroke-[2.4]" />
-                      <span>Send</span>
-                    </button>
-
-                    {/* Close Button */}
-                    <button
-                      type="button"
-                      onClick={handleCloseChat}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-xs text-white bg-gradient-to-b from-[#185a86] to-[#104061] border border-[#0d344f] shadow-xs hover:brightness-110 active:translate-y-0.5 cursor-pointer transition-all"
-                      title="Close conversation"
-                    >
-                      <X className="w-3.5 h-3.5 stroke-[2.4]" />
-                      <span>Close</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Input Area */}
-                <div className="p-3 border-b border-[#e5eef4] bg-[#fbfdfd]">
-                  <textarea
-                    rows={3}
-                    value={chatInput}
-                    onChange={(e) => setChatInput(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder="Type your message here..."
-                    className="maximal-input w-full p-2.5 text-xs rounded-xl resize-none bg-white border border-[#cad8e2] text-[#1c3342] placeholder:text-[#88a0b0] focus:ring-2 focus:ring-[#0077d9]/20 shadow-inner"
-                  />
-                  <div className="flex items-center justify-between mt-1.5 text-[10.5px] text-[#7d97a7]">
-                    <span>
-                      Press <kbd className="font-sans px-1 rounded bg-slate-100 border border-slate-200">Enter</kbd> to send
-                    </span>
-                    {selectedBidder && (
-                      <span className="font-medium text-[#185a86]">
-                        Messaging {selectedBidder.contactName}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Body Area */}
-                {!selectedBidderId ? (
-                  /* Empty State: Matching Screenshot 1 exactly */
-                  <div className="flex-1 flex flex-col items-center justify-center p-8 text-center min-h-[300px]">
-                    <div className="relative mb-4 text-[#9fb3c2]">
-                      <div className="w-20 h-20 rounded-full bg-[#f2f7fb] flex items-center justify-center border border-[#d6e5ef] shadow-inner">
-                        <MessageCircle className="w-10 h-10 text-[#8ba3b4] stroke-[1.6]" />
-                      </div>
-                    </div>
-                    <p className="text-sm font-semibold text-[#668092] max-w-[240px] leading-relaxed">
-                      Select a bidder from the list to view or start a conversation.
-                    </p>
-                  </div>
-                ) : (
-                  /* Active Chat Stream */
-                  <div className="flex-1 flex flex-col justify-between">
-                    {/* Date Divider */}
-                    <div className="relative my-3 text-center">
-                      <div className="absolute inset-0 flex items-center px-4">
-                        <div className="w-full border-t border-[#e2eaf0]" />
-                      </div>
-                      <div className="relative inline-block px-3 bg-white text-[10.5px] font-semibold text-[#8198a6] uppercase tracking-wider rounded-full">
-                        Aug 20, 2026
-                      </div>
-                    </div>
-
-                    <div
-                      ref={chatScrollRef}
-                      className="px-3 pb-3 space-y-3 max-h-[360px] overflow-y-auto"
-                    >
-                      {currentMessages.length > 0 ? (
-                        currentMessages.map((msg) => (
-                          <div
-                            key={msg.id}
-                            className={`p-3.5 rounded-2xl shadow-xs text-left border ${
-                              msg.isBidder
-                                ? "bg-[#f2f7fc] border-[#c6dceb]"
-                                : "bg-[#f0f9f3] border-[#c3ead2]"
-                            }`}
-                          >
-                            <div className="text-xs font-bold text-[#1f3747] mb-1">
-                              {msg.greeting}
-                            </div>
-                            <div className="text-xs leading-relaxed text-[#233f52] whitespace-pre-line break-words mb-2">
-                              {msg.body}
-                            </div>
-                            <div className="flex items-end justify-between pt-1 border-t border-black/5 text-[11px]">
-                              <span className="font-semibold text-[#486375] whitespace-pre-line leading-tight">
-                                {msg.signOff}
-                              </span>
-                              <span className="font-medium text-[#7791a1]">
-                                {msg.timestamp}
-                              </span>
-                            </div>
-                          </div>
-                        ))
-                      ) : (
-                        <div className="text-center py-6 text-xs text-[#7e97a7]">
-                          No messages yet. Send a message to start the conversation.
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-            )}
-          </div>
         </div>
       </main>
+
+      {/* Slide-out Message Bidder Chat Drawer (matching Messages & Search Requests) */}
+      <ChatSlideDrawer
+        isOpen={isChatOpen}
+        conversation={activeConversation}
+        onClose={handleCloseChat}
+        onPrev={handlePrevChat}
+        onNext={handleNextChat}
+        onSendMessage={handleSendMessage}
+      />
     </div>
   );
 }
