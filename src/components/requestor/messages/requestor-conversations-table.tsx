@@ -190,18 +190,20 @@ export function RequestorConversationsTable({
 
                   {/* Messages Icon + New Badge */}
                   <td className="text-center">
-                    <div className="flex items-center justify-center gap-1.5">
-                      <div
-                        className="maximal-btn-action-icon text-[#185a86]"
-                        title="Open conversation"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" />
+                    <div className="flex items-center justify-center">
+                      <div className="relative inline-flex items-center justify-center">
+                        <div
+                          className="maximal-btn-action-icon text-[#185a86]"
+                          title="Open conversation"
+                        >
+                          <MessageSquare className="w-3.5 h-3.5" />
+                        </div>
+                        {conv.hasNewMessages && (
+                          <span className="absolute left-full ml-1.5 text-[9.5px] font-bold text-[#e53935] tracking-wide leading-none whitespace-nowrap select-none">
+                            New
+                          </span>
+                        )}
                       </div>
-                      {conv.hasNewMessages && (
-                        <span className="text-[10.5px] font-extrabold text-[#e53935] uppercase tracking-wide leading-none select-none">
-                          New
-                        </span>
-                      )}
                     </div>
                   </td>
                 </tr>

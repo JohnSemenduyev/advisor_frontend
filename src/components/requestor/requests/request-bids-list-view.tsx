@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   FileText,
-  ArrowLeft,
   MessageSquare,
   Star,
 } from "lucide-react";
+import { BackButton } from "../../shared/back-button";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
 import { CustomSelect } from "../../shared/custom-select";
 import { ChatSlideDrawer } from "../../bidder/messages/chat-slide-drawer";
@@ -278,14 +278,11 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
         <div className="maximal-shell p-3 sm:p-5 w-full space-y-4 sm:space-y-5">
           {/* Top Strip matching Bidder Proposal header */}
           <div className="ba-project-back-strip">
-            <Link
-              href="/requestor/requests"
-              title="Back to Active Requests"
-              aria-label="Back to Active Requests"
-              className="ba-back-icon-btn"
-            >
-              <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
-            </Link>
+            <BackButton
+              fallbackHref="/requestor/requests"
+              title="Back"
+              ariaLabel="Back"
+            />
 
             <div className="ba-proposal-title-pill" role="heading" aria-level={1}>
               <FileText className="w-3.5 h-3.5 flex-none" strokeWidth={1.8} />

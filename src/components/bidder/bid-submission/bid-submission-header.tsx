@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Edit3, Check, FileText } from "lucide-react";
+import { BackButton } from "../../shared/back-button";
 
 interface BidSubmissionHeaderProps {
   isEditing: boolean;
@@ -21,13 +22,15 @@ export function BidSubmissionHeader({
     <div className="space-y-4">
       {/* Top action row: Return on left, Edit on right matching 2nd screenshot */}
       <div className="flex items-center justify-between">
-        <Link
-          href={returnHref}
+        <BackButton
+          fallbackHref={returnHref}
+          title="Return"
+          ariaLabel="Return"
           className="maximal-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all cursor-pointer shadow-xs"
         >
           <ArrowLeft className="w-4 h-4 text-[#204a6e]" />
           <span>Return</span>
-        </Link>
+        </BackButton>
 
         <button
           type="button"

@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
+import { BackButton } from "../../shared/back-button";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
 import { getRequestData } from "./bids-data";
 import {
@@ -53,14 +54,11 @@ export function RequestBidDetailView({
         <div className="ba-project-detail-shell ba-project-detail-shell--equal">
           {/* Top Strip: Back button + Proposal Title Pill (no Edit or Submit Proposal buttons) */}
           <div className="ba-project-back-strip">
-            <Link
-              href={`/requestor/requests/${requestData.requestId}`}
-              title="Back to Bids"
-              aria-label="Back to Bids"
-              className="ba-back-icon-btn"
-            >
-              <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
-            </Link>
+            <BackButton
+              fallbackHref={`/requestor/requests/${requestData.requestId}`}
+              title="Back"
+              ariaLabel="Back"
+            />
 
             <div className="ba-proposal-title-pill" role="heading" aria-level={1}>
               <FileText className="w-3.5 h-3.5 flex-none" strokeWidth={1.8} />

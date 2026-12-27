@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft,
   FileText,
   User,
   Building2,
@@ -14,6 +13,7 @@ import {
   ClipboardList,
   Check,
 } from "lucide-react";
+import { BackButton } from "../../shared/back-button";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
 import {
   ProjectAttachmentItem,
@@ -104,14 +104,11 @@ export function MakeNewRequestView() {
         <div className="ba-project-detail-shell ba-project-detail-shell--view">
           {/* Top Strip */}
           <div className="ba-project-back-strip">
-            <Link
-              href="/requestor/dashboard"
-              title="Back to homepage"
-              aria-label="Back to homepage"
-              className="ba-back-icon-btn"
-            >
-              <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
-            </Link>
+            <BackButton
+              fallbackHref="/requestor/dashboard"
+              title="Back"
+              ariaLabel="Back"
+            />
 
             <div className="ba-project-tabs">
               <button

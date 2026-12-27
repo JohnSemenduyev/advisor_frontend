@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, FileText, Check } from "lucide-react";
+import { FileText, Check } from "lucide-react";
+import { BackButton } from "../../shared/back-button";
 import { BidderTopbar } from "../navigation/bidder-topbar";
 import { SEED_PROJECTS } from "../search/open-projects-table";
 import { SEED_MY_BIDS } from "../my-bids/my-bids-table";
@@ -112,14 +113,11 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
         <div className="ba-project-detail-shell ba-project-detail-shell--equal">
           {/* Top Strip matching Maximal_Homepage_White_Proposal_Title (2).html */}
           <div className="ba-project-back-strip">
-            <Link
-              href={backHref}
-              title={isFromMyBids ? "Back to My Bids" : "Back to all available projects"}
-              aria-label={isFromMyBids ? "Back to My Bids" : "Back to all available projects"}
-              className="ba-back-icon-btn"
-            >
-              <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
-            </Link>
+            <BackButton
+              fallbackHref={backHref}
+              title="Back"
+              ariaLabel="Back"
+            />
 
             <div className="ba-proposal-title-pill" role="heading" aria-level={1}>
               <FileText className="w-3.5 h-3.5 flex-none" strokeWidth={1.8} />

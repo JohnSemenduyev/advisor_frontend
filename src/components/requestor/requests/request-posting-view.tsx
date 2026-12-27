@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   FileText,
   User,
   Building2,
@@ -12,6 +11,7 @@ import {
   Mail,
   ClipboardList,
 } from "lucide-react";
+import { BackButton } from "../../shared/back-button";
 import { RequestorTopbar } from "../navigation/requestor-topbar";
 import { INITIAL_REQUESTS } from "./active-service-requests-view";
 import {
@@ -37,14 +37,11 @@ export function RequestPostingView({ requestId = "2897398" }: RequestPostingView
         <div className="ba-project-detail-shell ba-project-detail-shell--view">
           {/* Top Strip */}
           <div className="ba-project-back-strip">
-            <Link
-              href="/requestor/requests"
-              title="Back to Active Requests"
-              aria-label="Back to Active Requests"
-              className="ba-back-icon-btn"
-            >
-              <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
-            </Link>
+            <BackButton
+              fallbackHref="/requestor/requests"
+              title="Back"
+              ariaLabel="Back"
+            />
 
             <div className="ba-project-tabs">
               <button

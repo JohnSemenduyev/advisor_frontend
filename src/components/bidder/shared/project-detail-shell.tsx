@@ -2,7 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, FileText, MessageSquare, Search, Plus, Download, Paperclip, Trash2 } from "lucide-react";
+import { FileText, MessageSquare, Search, Plus, Download, Paperclip, Trash2 } from "lucide-react";
+import { BackButton } from "../../shared/back-button";
 
 export interface ProjectAttachmentItem {
   id: string;
@@ -65,14 +66,11 @@ export function ProjectBackStrip({
 }: ProjectBackStripProps) {
   return (
     <div className="ba-project-back-strip">
-      <Link
-        href={backHref}
-        title="Back to all available projects"
-        aria-label="Back to all available projects"
-        className="ba-back-icon-btn"
-      >
-        <ArrowLeft className="w-4 h-4 text-[#344d5c]" strokeWidth={2} />
-      </Link>
+      <BackButton
+        fallbackHref={backHref}
+        title="Back"
+        ariaLabel="Back"
+      />
 
       <div className="ba-project-tabs" role="tablist" aria-label="Project sections">
         <button
