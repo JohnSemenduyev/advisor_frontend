@@ -23,7 +23,33 @@ interface RequestBidsListViewProps {
   requestId: string;
 }
 
-type SortField = "company" | "officeLocation" | "rating" | "contactName" | "bidPrice";
+type SortField =
+  | "company"
+  | "rating"
+  | "officeLocation"
+  | "contactName"
+  | "contactRating"
+  | "bidPrice";
+
+function renderRatingStars(value: number, label: string) {
+  return (
+    <div
+      className="flex items-center justify-center gap-0.5"
+      title={`${value} / 5 ${label}`}
+    >
+      {Array.from({ length: 5 }).map((_, idx) => (
+        <Star
+          key={idx}
+          className={`w-3.5 h-3.5 ${
+            idx < value
+              ? "fill-[#f59e0b] text-[#f59e0b]"
+              : "text-[#d1d5db]"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
   const router = useRouter();
@@ -142,6 +168,12 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
         const rA = a.rating ?? 4;
         const rB = b.rating ?? 4;
         return sortAsc ? rA - rB : rB - rA;
+      }
+
+      if (sortField === "contactRating") {
+        const cA = a.contactRating ?? 4;
+        const cB = b.contactRating ?? 4;
+        return sortAsc ? cA - cB : cB - cA;
       }
 
       const valA: string | number = a[sortField];
@@ -297,6 +329,22 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                             </div>
                           </th>
 
+                          {/* Company Rating */}
+                          <th className="w-[130px] text-center">
+                            <div className="th-title justify-center">
+                              <span>Company Rating</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("rating")}
+                                className="sort"
+                                title="Sort by Company Rating"
+                              >
+                                {sortField === "rating" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="h-[25.27px]" />
+                          </th>
+
                           {/* Office Location */}
                           <th>
                             <div className="th-title">
@@ -321,22 +369,6 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                             </div>
                           </th>
 
-                          {/* Rating */}
-                          <th className="w-[125px] text-center">
-                            <div className="th-title justify-center">
-                              <span>Rating</span>
-                              <button
-                                type="button"
-                                onClick={() => handleSort("rating")}
-                                className="sort"
-                                title="Sort by Rating"
-                              >
-                                {sortField === "rating" ? (sortAsc ? "↑" : "↓") : "↕"}
-                              </button>
-                            </div>
-                            <div className="h-[25.27px]" />
-                          </th>
-
                           {/* Contact Name */}
                           <th>
                             <div className="th-title">
@@ -359,6 +391,22 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                                 onChange={(e) => handleFilterChange("contactName", e.target.value)}
                               />
                             </div>
+                          </th>
+
+                          {/* Contact Rating */}
+                          <th className="w-[130px] text-center">
+                            <div className="th-title justify-center">
+                              <span>Contact Rating</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("contactRating")}
+                                className="sort"
+                                title="Sort by Contact Rating"
+                              >
+                                {sortField === "contactRating" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="h-[25.27px]" />
                           </th>
 
                           {/* Bid Price */}
@@ -423,30 +471,27 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                                   </span>
                                 </td>
 
+                                {/* Company Rating */}
+                                <td className="text-center">
+                                  {renderRatingStars(
+                                    bid.rating ?? 4,
+                                    "average company rating"
+                                  )}
+                                </td>
+
                                 {/* Office Location */}
                                 <td className="text-[#324b5c]">{bid.officeLocation}</td>
 
-                                {/* Rating (Average customer rating stars) */}
-                                <td className="text-center">
-                                  <div
-                                    className="flex items-center justify-center gap-0.5"
-                                    title={`${bid.rating ?? 4} / 5 average customer rating`}
-                                  >
-                                    {Array.from({ length: 5 }).map((_, idx) => (
-                                      <Star
-                                        key={idx}
-                                        className={`w-3.5 h-3.5 ${
-                                          idx < (bid.rating ?? 4)
-                                            ? "fill-[#f59e0b] text-[#f59e0b]"
-                                            : "text-[#d1d5db]"
-                                        }`}
-                                      />
-                                    ))}
-                                  </div>
-                                </td>
-
                                 {/* Contact Name */}
                                 <td className="text-[#324b5c]">{bid.contactName}</td>
+
+                                {/* Contact Rating */}
+                                <td className="text-center">
+                                  {renderRatingStars(
+                                    bid.contactRating ?? 4,
+                                    "average contact rating"
+                                  )}
+                                </td>
 
                                 {/* Bid Price */}
                                 <td>
@@ -493,7 +538,7 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                           })
                         ) : (
                           <tr>
-                            <td colSpan={7} className="py-10 text-center text-xs text-[#6e8594]">
+                            <td colSpan={8} className="py-10 text-center text-xs text-[#6e8594]">
                               No matching bids found.
                             </td>
                           </tr>

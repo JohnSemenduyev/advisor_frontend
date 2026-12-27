@@ -10,8 +10,12 @@ export interface HistoryRequestItem {
   title: string;
   bidsReceived: number;
   bidAccepted: string;
+  companyName?: string;
+  contactName?: string;
   rating?: number;
   reviewComment?: string;
+  contactRating?: number;
+  contactReviewComment?: string;
 }
 
 interface RequestHistoryCardProps {
@@ -29,14 +33,20 @@ export function RequestHistoryCard({
       title: "Guard Services",
       bidsReceived: 11,
       bidAccepted: "John Semenduyev, Maximal Security Services",
+      companyName: "Maximal Security Services",
+      contactName: "John Semenduyev",
       rating: 0,
+      contactRating: 0,
     },
     {
       id: "8152047",
       title: "Maintenance",
       bidsReceived: 10,
       bidAccepted: "John Semenduyev, Maximal Security Services",
+      companyName: "Maximal Security Services",
+      contactName: "John Semenduyev",
       rating: 5,
+      contactRating: 5,
     },
   ],
 }: RequestHistoryCardProps) {
@@ -46,12 +56,22 @@ export function RequestHistoryCard({
 
   const handleReviewSubmitted = (
     requestId: string,
-    rating: number,
-    comment: string
+    companyRating: number,
+    companyComment: string,
+    contactRating: number,
+    contactComment: string
   ) => {
     setData((prev) =>
       prev.map((item) =>
-        item.id === requestId ? { ...item, rating, reviewComment: comment } : item
+        item.id === requestId
+          ? {
+              ...item,
+              rating: companyRating,
+              reviewComment: companyComment,
+              contactRating,
+              contactReviewComment: contactComment,
+            }
+          : item
       )
     );
   };
@@ -83,7 +103,8 @@ export function RequestHistoryCard({
                 <th>Request Title</th>
                 <th>Bids Received</th>
                 <th>Bid Accepted</th>
-                <th>Leave Review</th>
+                <th>Company Review</th>
+                <th>Contact Review</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -120,6 +141,21 @@ export function RequestHistoryCard({
                       </button>
                     )}
                   </td>
+                  <td>
+                    {item.contactRating && item.contactRating > 0 ? (
+                      <span className="review-stars rated">
+                        {renderStars(item.contactRating)}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedReviewItem(item)}
+                        className="request-button"
+                      >
+                        Review
+                      </button>
+                    )}
+                  </td>
 
                   <td>
                     <Link
@@ -137,7 +173,7 @@ export function RequestHistoryCard({
 
               {data.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="text-center py-6">
+                  <td colSpan={7} className="text-center py-6">
                     No completed service requests found.
                   </td>
                 </tr>
@@ -152,7 +188,10 @@ export function RequestHistoryCard({
           isOpen={true}
           onClose={() => setSelectedReviewItem(null)}
           requestId={selectedReviewItem.id}
-          providerName={selectedReviewItem.bidAccepted}
+          providerName={
+            selectedReviewItem.companyName ?? selectedReviewItem.bidAccepted
+          }
+          contactName={selectedReviewItem.contactName}
           onReviewSubmitted={handleReviewSubmitted}
         />
       )}

@@ -32,7 +32,7 @@ export interface ActiveServiceRequestRecord {
   description?: string;
 }
 
-const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
+export const INITIAL_REQUESTS: ActiveServiceRequestRecord[] = [
   {
     id: "2897398",
     title: "Norfolk Guard Services",
@@ -461,13 +461,13 @@ export function ActiveServiceRequestsView() {
                           key={item.id}
                           className="hover:bg-[#ebf3f7] transition-colors"
                         >
-                          {/* Request ID (Clickable Link) */}
+                          {/* Request ID (Navigates to Request Posting / Description) */}
                           <td>
                             <Link
-                              href={`/requestor/requests/${item.id}`}
+                              href={`/requestor/requests/${item.id}/view`}
                               scroll={true}
-                              className="ba-id-link hover:underline cursor-pointer"
-                              title={`View Request ${item.id}`}
+                              className="ba-id-link underline cursor-pointer"
+                              title={`View Request Posting ${item.id}`}
                             >
                               {item.id}
                             </Link>

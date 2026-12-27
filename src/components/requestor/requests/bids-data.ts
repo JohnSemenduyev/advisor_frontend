@@ -20,6 +20,7 @@ export interface RequestBidItem {
   company: string;
   officeLocation: string;
   rating?: number;
+  contactRating?: number;
   contactName: string;
   bidPrice: number;
   bidPriceFormatted: string;
@@ -63,6 +64,7 @@ export const SEED_REQUESTS_MAP: Record<string, RequestData> = {
         company: "Maximal Security",
         officeLocation: "Edison, NJ, USA",
         rating: 5,
+        contactRating: 5,
         contactName: "John Simantov",
         bidPrice: 180000,
         bidPriceFormatted: "$180,000",

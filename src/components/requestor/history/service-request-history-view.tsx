@@ -31,9 +31,12 @@ export interface HistoryServiceRequestRecord {
   bidEndDate: string;
   bidCount: number;
   selectedVendor: string;
+  contactName?: string;
   contractAmount?: string;
   rating?: number;
   reviewComment?: string;
+  contactRating?: number;
+  contactReviewComment?: string;
   description?: string;
 }
 
@@ -47,9 +50,12 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     bidEndDate: "07/10/2026",
     bidCount: 11,
     selectedVendor: "Creative Logistics",
+    contactName: "Mark Reynolds",
     contractAmount: "$48,500",
     rating: 5,
     reviewComment: "Outstanding security officer coverage and strict gate compliance.",
+    contactRating: 5,
+    contactReviewComment: "Mark was responsive and proactive throughout the engagement.",
     description: "24/7 armed and unarmed patrol for commercial industrial complex.",
   },
   {
@@ -61,9 +67,12 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     bidEndDate: "07/15/2026",
     bidCount: 10,
     selectedVendor: "Apex Facility Solutions",
+    contactName: "Sarah Kim",
     contractAmount: "$32,000",
     rating: 4,
     reviewComment: "On-time maintenance response and thorough duct cleaning.",
+    contactRating: 4,
+    contactReviewComment: "Sarah coordinated all site visits smoothly.",
     description: "Preventative quarterly HVAC inspection and on-call facility repairs.",
   },
   {
@@ -75,6 +84,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     bidEndDate: "05/15/2026",
     bidCount: 11,
     selectedVendor: "Maximal Security Services",
+    contactName: "John Simantov",
     contractAmount: "$65,000",
     description: "High-rise executive protection, lobby screening, and visitor badge issuance.",
   },
@@ -87,9 +97,12 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     bidEndDate: "05/01/2026",
     bidCount: 10,
     selectedVendor: "Maximal Security Services",
+    contactName: "John Simantov",
     contractAmount: "$28,400",
     rating: 5,
     reviewComment: "Fast service response and excellent communication across all shifts.",
+    contactRating: 5,
+    contactReviewComment: "Great coordination from John.",
     description: "Multi-facility access repair, overhead door servicing, and gate motor maintenance.",
   },
   {
@@ -101,6 +114,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     bidEndDate: "03/25/2026",
     bidCount: 8,
     selectedVendor: "CleanPro Commercial",
+    contactName: "David Lopez",
     contractAmount: "$19,800",
     description: "After-hours deep cleaning, medical-grade sanitization, and green waste recycling.",
   },
@@ -113,9 +127,12 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     bidEndDate: "03/01/2026",
     bidCount: 14,
     selectedVendor: "Vanguard Armored Transit",
+    contactName: "Michael Brown",
     contractAmount: "$54,200",
     rating: 5,
     reviewComment: "Impeccable timing and high-security protocol adherence during harbor transshipment.",
+    contactRating: 5,
+    contactReviewComment: "Michael ensured clear daily updates.",
     description: "Armed escort for high-value container cargo transit between seaport and regional fulfillment center.",
   },
   {
@@ -127,6 +144,7 @@ const INITIAL_HISTORY_RECORDS: HistoryServiceRequestRecord[] = [
     bidEndDate: "02/20/2026",
     bidCount: 9,
     selectedVendor: "SafeGuard Access Inc.",
+    contactName: "Rachel Green",
     contractAmount: "$41,000",
     rating: 5,
     reviewComment: "Seamless biometric scanner deployment and zero disruption to daily lab operations.",
@@ -205,13 +223,21 @@ export function ServiceRequestHistoryView() {
   // Review Submitted Handler
   const handleReviewSubmitted = (
     requestId: string,
-    rating: number,
-    comment: string
+    companyRating: number,
+    companyComment: string,
+    contactRating: number,
+    contactComment: string
   ) => {
     setRecords((prev) =>
       prev.map((item) =>
         item.id === requestId
-          ? { ...item, rating, reviewComment: comment }
+          ? {
+              ...item,
+              rating: companyRating,
+              reviewComment: companyComment,
+              contactRating,
+              contactReviewComment: contactComment,
+            }
           : item
       )
     );
@@ -524,15 +550,23 @@ export function ServiceRequestHistoryView() {
                         </div>
                       </th>
 
-                      {/* 9. Leave Review / Rating */}
-                      <th className="w-[145px] text-center">
+                      {/* 9. Company Review */}
+                      <th className="w-[130px] text-center">
                         <div className="th-title justify-center">
-                          <span>Leave Review</span>
+                          <span>Company Review</span>
                         </div>
                         <div className="h-[25.27px]" />
                       </th>
 
-                      {/* 10. Actions */}
+                      {/* 10. Contact Review */}
+                      <th className="w-[130px] text-center">
+                        <div className="th-title justify-center">
+                          <span>Contact Review</span>
+                        </div>
+                        <div className="h-[25.27px]" />
+                      </th>
+
+                      {/* 11. Actions */}
                       <th className="actions-header w-[80px] text-center">
                         <div className="th-title justify-center">
                           <span>Actions</span>
@@ -594,7 +628,7 @@ export function ServiceRequestHistoryView() {
                             {item.selectedVendor}
                           </td>
 
-                          {/* Leave Review / Stars */}
+                          {/* Company Review / Stars */}
                           <td className="text-center">
                             {item.rating ? (
                               <div
@@ -607,6 +641,39 @@ export function ServiceRequestHistoryView() {
                                       key={i}
                                       className={`w-3.5 h-3.5 ${
                                         i < (item.rating || 0)
+                                          ? "fill-[#f59e0b] text-[#f59e0b]"
+                                          : "text-[#d1d5db]"
+                                      }`}
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="flex items-center justify-center">
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedReviewRecord(item)}
+                                  className="maximal-btn-secondary px-2.5 py-0.5 text-xs font-semibold cursor-pointer"
+                                >
+                                  Review
+                                </button>
+                              </div>
+                            )}
+                          </td>
+
+                          {/* Contact Review / Stars */}
+                          <td className="text-center">
+                            {item.contactRating ? (
+                              <div
+                                className="flex items-center justify-center gap-1"
+                                title={item.contactReviewComment || `${item.contactRating} Stars`}
+                              >
+                                <div className="flex text-[#f59e0b]">
+                                  {Array.from({ length: 5 }).map((_, i) => (
+                                    <Star
+                                      key={i}
+                                      className={`w-3.5 h-3.5 ${
+                                        i < (item.contactRating || 0)
                                           ? "fill-[#f59e0b] text-[#f59e0b]"
                                           : "text-[#d1d5db]"
                                       }`}
@@ -646,7 +713,7 @@ export function ServiceRequestHistoryView() {
                     ) : (
                       <tr>
                         <td
-                          colSpan={10}
+                          colSpan={11}
                           className="py-12 text-center text-[#6e8594]"
                         >
                           <div className="max-w-xs mx-auto space-y-2">
@@ -789,6 +856,7 @@ export function ServiceRequestHistoryView() {
           onClose={() => setSelectedReviewRecord(null)}
           requestId={selectedReviewRecord.id}
           providerName={selectedReviewRecord.selectedVendor}
+          contactName={selectedReviewRecord.contactName}
           onReviewSubmitted={handleReviewSubmitted}
         />
       )}
