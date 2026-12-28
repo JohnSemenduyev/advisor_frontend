@@ -41,6 +41,9 @@ export function BidderProfileView() {
   const [isEditing, setIsEditing] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [activeReviewsModal, setActiveReviewsModal] = useState<
+    "personal" | "company" | null
+  >(null);
 
   // Exact fields from reference Screenshot 1 & HTML
   const [profileData, setProfileData] = useState<ProfileData>({
@@ -403,14 +406,64 @@ export function BidderProfileView() {
                   <div className="bid-count">4</div>
                 </div>
 
-                {/* Expired / Rejected Tile */}
+                {/* All Bids Tile */}
                 <div className="bid-tile">
                   <div className="bid-tile-heading">
-                    <span className="status-x">×</span>
-                    <strong>Expired/Rejected</strong>
+                    <span className="status-check status-total" aria-hidden="true">
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="7" y="3" width="13" height="16" rx="2" />
+                        <path d="M4 7v13a1 1 0 0 0 1 1h11M10 8h7M10 12h7M10 16h4" />
+                      </svg>
+                    </span>
+                    <strong>All Bids</strong>
                   </div>
-                  <div className="bid-count">0</div>
+                  <div className="bid-count">11</div>
                 </div>
+
+                {/* My Rating Tile */}
+                <button
+                  type="button"
+                  className="bid-tile buyer-rating-tile"
+                  onClick={() => setActiveReviewsModal("personal")}
+                  aria-label="My Rating: 4 out of 5 stars. View buyer reviews"
+                >
+                  <span className="bid-tile-heading">
+                    <strong>My Rating</strong>
+                  </span>
+                  <span className="buyer-rating-stars" aria-hidden="true">
+                    ★★★★<span className="empty-rating-star">★</span>
+                  </span>
+                  <span className="buyer-rating-link">
+                    4.0 / 5 <span>View reviews ›</span>
+                  </span>
+                </button>
+
+                {/* Company Rating Tile */}
+                <button
+                  type="button"
+                  className="bid-tile buyer-rating-tile"
+                  onClick={() => setActiveReviewsModal("company")}
+                  aria-label="Company Rating: 5 out of 5 stars. View buyer reviews"
+                >
+                  <span className="bid-tile-heading">
+                    <strong>Company Rating</strong>
+                  </span>
+                  <span className="buyer-rating-stars" aria-hidden="true">
+                    ★★★★★
+                  </span>
+                  <span className="buyer-rating-link">
+                    5.0 / 5 <span>View reviews ›</span>
+                  </span>
+                </button>
               </div>
             </section>
 
@@ -609,6 +662,88 @@ export function BidderProfileView() {
           onClose={handleCloseLocationModal}
           onDone={handleLocationDone}
         />
+      )}
+      {/* Buyer Reviews Modal */}
+      {activeReviewsModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102d4a]/40 backdrop-blur-[2px]"
+          onClick={() => setActiveReviewsModal(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="buyer-reviews-title"
+            className="w-full max-w-[460px] max-h-[85vh] overflow-auto rounded-2xl border border-[#d3dfe6] bg-[#f7fafb] p-[22px] text-[#103c60] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h2 id="buyer-reviews-title" className="m-0 text-[19px] font-bold">
+                {activeReviewsModal === "personal"
+                  ? "My Rating — Buyer Reviews"
+                  : "Company Rating — Buyer Reviews"}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setActiveReviewsModal(null)}
+                aria-label="Close reviews"
+                className="border-0 bg-transparent text-2xl leading-none cursor-pointer text-[#526b7b] hover:text-[#103c60]"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="mt-3 flex items-center gap-2">
+              <span className="buyer-rating-stars text-[19px]">
+                {activeReviewsModal === "personal" ? (
+                  <>
+                    ★★★★<span className="empty-rating-star">★</span>
+                  </>
+                ) : (
+                  "★★★★★"
+                )}
+              </span>
+              <strong className="text-sm">
+                {activeReviewsModal === "personal" ? "4.0 / 5" : "5.0 / 5"}
+              </strong>
+            </div>
+
+            <p className="my-3 text-xs text-[#647987]">
+              Sample buyer reviews — demonstration only.
+            </p>
+
+            <div className="space-y-2.5">
+              {(activeReviewsModal === "personal"
+                ? [
+                    "Professional communication and a clear proposal.",
+                    "Responsive throughout the bidding process.",
+                  ]
+                : [
+                    "Excellent service and professional team.",
+                    "Reliable company with great communication.",
+                  ]
+              ).map((reviewText, idx) => (
+                <article
+                  key={idx}
+                  className="rounded-[10px] border border-[#dce5ea] bg-white p-[13px]"
+                >
+                  <strong className="text-sm">Sample buyer {idx + 1}</strong>
+                  <div className="buyer-rating-stars mt-1.5 text-[19px]">
+                    {activeReviewsModal === "personal" ? (
+                      <>
+                        ★★★★<span className="empty-rating-star">★</span>
+                      </>
+                    ) : (
+                      "★★★★★"
+                    )}
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#27353d]">
+                    {reviewText}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

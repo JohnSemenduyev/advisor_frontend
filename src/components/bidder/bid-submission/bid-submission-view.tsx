@@ -64,11 +64,23 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
   const [bidderMessage, setBidderMessage] = useState("");
   const [savedBidderMessage, setSavedBidderMessage] = useState("");
 
+  const [bidPrice, setBidPrice] = useState("");
+  const [savedBidPrice, setSavedBidPrice] = useState("");
+
+  const formattedBidPrice =
+    bidPrice.trim() === "" || Number.isNaN(Number(bidPrice))
+      ? ""
+      : Number(bidPrice).toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+        });
+
   const handleStartEdit = () => {
     setSavedAttachments(attachments);
     setSavedCompanyInfo(companyInfo);
     setSavedContactInfo(contactInfo);
     setSavedBidderMessage(bidderMessage);
+    setSavedBidPrice(bidPrice);
     setIsDirty(false);
     setIsEditing(true);
   };
@@ -78,6 +90,7 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
     setSavedCompanyInfo(companyInfo);
     setSavedContactInfo(contactInfo);
     setSavedBidderMessage(bidderMessage);
+    setSavedBidPrice(bidPrice);
     setIsDirty(false);
     setIsEditing(false);
   };
@@ -87,6 +100,7 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
     setCompanyInfo(savedCompanyInfo);
     setContactInfo(savedContactInfo);
     setBidderMessage(savedBidderMessage);
+    setBidPrice(savedBidPrice);
     setIsDirty(false);
     setIsEditing(false);
   };
@@ -166,6 +180,70 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
                 </>
               )}
             </div>
+          </div>
+
+          {/* Top Full-Width Row: Message from the Bidder (75%) + Bid Price (25%) */}
+          <div className="ba-proposal-summary">
+            <section className="ba-detail-card min-w-0">
+              <h2 className="profile-heading">Message from the Bidder</h2>
+              <textarea
+                aria-label="Message from the Bidder"
+                placeholder="Write a brief introduction to the requestor..."
+                value={bidderMessage}
+                readOnly={!isEditing}
+                onChange={(e) => {
+                  setBidderMessage(e.target.value);
+                  setIsDirty(true);
+                }}
+                className="w-full min-h-[88px] rounded-[9px] border border-[#c2d0d9] bg-gradient-to-b from-white to-[#f8fafb] p-2.5 text-xs text-[#27353d] placeholder:text-[#6d8494] outline-none resize-y focus:bg-white focus:border-[#4e9bc0] focus:ring-2 focus:ring-[#4e9bc0]/20"
+              />
+            </section>
+
+            <section className="ba-detail-card min-w-0 flex flex-col">
+              <h2 className="profile-heading">Bid Price</h2>
+              {isEditing ? (
+                <div className="flex flex-col">
+                  <label
+                    htmlFor="bidPrice"
+                    className="text-[12px] text-[#607887]"
+                  >
+                    Total bid (USD)
+                  </label>
+                  <div className="flex items-center gap-2 mt-[7px] bg-white border border-[#c8d5d1] rounded-[9px] p-2.5 text-[#145c38] focus-within:border-[#419c76] focus-within:ring-2 focus-within:ring-[#419c76]/15">
+                    <span className="font-semibold text-[#145c38]">$</span>
+                    <input
+                      id="bidPrice"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      placeholder="0.00"
+                      aria-label="Bid price in US dollars"
+                      value={bidPrice}
+                      onChange={(e) => {
+                        setBidPrice(e.target.value);
+                        setIsDirty(true);
+                      }}
+                      className="w-full min-w-0 border-0 outline-none bg-transparent text-[20px] font-semibold text-[#145c38]"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="flex-1 flex flex-col justify-center gap-[7px]">
+                  <strong
+                    className={
+                      formattedBidPrice
+                        ? "text-[clamp(20px,2vw,30px)] font-semibold text-[#145c38] tracking-[-0.45px] leading-tight tabular-nums break-words"
+                        : "text-[18px] font-medium text-[#82939a] leading-tight"
+                    }
+                  >
+                    {formattedBidPrice || "Not entered"}
+                  </strong>
+                  <span className="text-[12px] text-[#607887]">
+                    Total bid · USD
+                  </span>
+                </div>
+              )}
+            </section>
           </div>
 
           {/* Column 1: Attachments */}
@@ -329,22 +407,6 @@ export function BidSubmissionView({ requestId = "2897398" }: BidSubmissionViewPr
                 />
               </label>
             </div>
-          </section>
-
-          {/* Bottom Full-Width Card: Message from the Bidder */}
-          <section className="col-span-full ba-detail-card">
-            <h2 className="profile-heading">Message from the Bidder</h2>
-            <textarea
-              aria-label="Message from the Bidder"
-              placeholder="Write a brief introduction to the requestor..."
-              value={bidderMessage}
-              readOnly={!isEditing}
-              onChange={(e) => {
-                setBidderMessage(e.target.value);
-                setIsDirty(true);
-              }}
-              className="w-full min-h-[100px] rounded-[9px] border border-[#c2d0d9] bg-gradient-to-b from-white to-[#f8fafb] p-2.5 text-xs text-[#27353d] placeholder:text-[#6d8494] outline-none resize-y focus:bg-white focus:border-[#4e9bc0] focus:ring-2 focus:ring-[#4e9bc0]/20"
-            />
           </section>
         </div>
       </main>

@@ -70,16 +70,36 @@ export function RequestBidDetailView({
             </div>
           </div>
 
-          {/* Top Full-Width Card: Message from the Bidder (at the top when viewing bid) */}
-          <section className="col-span-full ba-detail-card">
-            <h2 className="profile-heading">Message from the Bidder</h2>
-            <textarea
-              aria-label="Message from the Bidder"
-              value={bidderIntro}
-              readOnly
-              className="w-full min-h-[100px] rounded-[9px] border border-[#c2d0d9] bg-gradient-to-b from-white to-[#f8fafb] p-2.5 text-xs text-[#27353d] outline-none resize-none cursor-default"
-            />
-          </section>
+          {/* Top Full-Width Row: Message from the Bidder (75%) + Bid Price (25%) */}
+          <div className="ba-proposal-summary">
+            <section className="ba-detail-card min-w-0">
+              <h2 className="profile-heading">Message from the Bidder</h2>
+              <textarea
+                aria-label="Message from the Bidder"
+                value={bidderIntro}
+                readOnly
+                className="w-full min-h-[88px] rounded-[9px] border border-[#c2d0d9] bg-gradient-to-b from-white to-[#f8fafb] p-2.5 text-xs text-[#27353d] outline-none resize-none cursor-default"
+              />
+            </section>
+
+            <section className="ba-detail-card min-w-0 flex flex-col">
+              <h2 className="profile-heading">Bid Price</h2>
+              <div className="flex-1 flex flex-col justify-center gap-[7px]">
+                <strong
+                  className={
+                    selectedBid.bidPriceFormatted
+                      ? "text-[clamp(20px,2vw,30px)] font-semibold text-[#145c38] tracking-[-0.45px] leading-tight tabular-nums break-words"
+                      : "text-[18px] font-medium text-[#82939a] leading-tight"
+                  }
+                >
+                  {selectedBid.bidPriceFormatted || "Not entered"}
+                </strong>
+                <span className="text-[12px] text-[#607887]">
+                  Total bid · USD
+                </span>
+              </div>
+            </section>
+          </div>
 
           {/* Column 1: Attachments */}
           <div className="ba-project-col">

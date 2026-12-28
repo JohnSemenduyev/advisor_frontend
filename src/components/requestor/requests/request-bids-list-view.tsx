@@ -342,30 +342,6 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                             <div className="h-[25.27px]" />
                           </th>
 
-                          {/* Office Location */}
-                          <th>
-                            <div className="th-title">
-                              <span>Office Location</span>
-                              <button
-                                type="button"
-                                onClick={() => handleSort("officeLocation")}
-                                className="sort"
-                                title="Sort by Office Location"
-                              >
-                                {sortField === "officeLocation" ? (sortAsc ? "↑" : "↓") : "↕"}
-                              </button>
-                            </div>
-                            <div className="filter-wrap">
-                              <input
-                                type="text"
-                                placeholder="Search"
-                                aria-label="Filter by Office Location"
-                                value={filters.officeLocation}
-                                onChange={(e) => handleFilterChange("officeLocation", e.target.value)}
-                              />
-                            </div>
-                          </th>
-
                           {/* Contact Name */}
                           <th>
                             <div className="th-title">
@@ -404,6 +380,30 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                               </button>
                             </div>
                             <div className="h-[25.27px]" />
+                          </th>
+
+                          {/* Office Location */}
+                          <th>
+                            <div className="th-title">
+                              <span>Office Location</span>
+                              <button
+                                type="button"
+                                onClick={() => handleSort("officeLocation")}
+                                className="sort"
+                                title="Sort by Office Location"
+                              >
+                                {sortField === "officeLocation" ? (sortAsc ? "↑" : "↓") : "↕"}
+                              </button>
+                            </div>
+                            <div className="filter-wrap">
+                              <input
+                                type="text"
+                                placeholder="Search"
+                                aria-label="Filter by Office Location"
+                                value={filters.officeLocation}
+                                onChange={(e) => handleFilterChange("officeLocation", e.target.value)}
+                              />
+                            </div>
                           </th>
 
                           {/* Bid Price */}
@@ -476,9 +476,6 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                                   )}
                                 </td>
 
-                                {/* Office Location */}
-                                <td className="text-[#324b5c]">{bid.officeLocation}</td>
-
                                 {/* Contact Name */}
                                 <td className="text-[#324b5c]">{bid.contactName}</td>
 
@@ -489,6 +486,9 @@ export function RequestBidsListView({ requestId }: RequestBidsListViewProps) {
                                     "average contact rating"
                                   )}
                                 </td>
+
+                                {/* Office Location */}
+                                <td className="text-[#324b5c]">{bid.officeLocation}</td>
 
                                 {/* Bid Price */}
                                 <td>
