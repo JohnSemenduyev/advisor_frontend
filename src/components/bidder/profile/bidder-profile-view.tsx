@@ -401,9 +401,11 @@ export function BidderProfileView() {
                   <div className="bid-tile-heading">
                     <span className="status-check">✓</span>
                     <strong>Accepted</strong>
+                  </div>
+                  <div className="flex items-end justify-between">
+                    <div className="bid-count">4</div>
                     <span className="new-pill">New</span>
                   </div>
-                  <div className="bid-count">4</div>
                 </div>
 
                 {/* All Bids Tile */}
